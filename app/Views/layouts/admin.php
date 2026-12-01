@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jodit@4.6.2/es2021/jodit.min.css">
-    <link rel="stylesheet" href="/assets/css/tailwind.generated.css?v=20261128-admin">
+    <link rel="stylesheet" href="/assets/css/tailwind.generated.css?v=20261201-admin-sidebar">
 </head>
 <body class="min-h-screen overflow-x-hidden bg-[#eef1f5] font-sans text-[#172033] antialiased selection:bg-[#ffeddc] selection:text-[#9a3412]">
     <div class="min-h-screen min-w-0 items-stretch overflow-x-hidden lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:transition-[grid-template-columns] lg:duration-500 lg:[transition-timing-function:cubic-bezier(.3,1.3,.45,1)] motion-reduce:transition-none" data-admin-shell>
