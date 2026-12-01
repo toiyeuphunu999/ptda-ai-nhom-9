@@ -1,0 +1,189 @@
+%% Use Case Diagram - Nhà sách Mộc Bản WEB212
+%% Import into diagrams.net: Bổ sung > Mermaid...
+flowchart LR
+
+    G{{"Khách vãng lai"}}
+    C{{"Khách hàng"}}
+    A{{"Quản trị viên"}}
+    GOOGLE{{"Google OAuth"}}
+    PAYOS{{"PayOS"}}
+    SMTP{{"Email / SMTP"}}
+    SYS{{"Hệ thống"}}
+
+    subgraph SYSTEM["HỆ THỐNG NHÀ SÁCH MỘC BẢN"]
+        direction LR
+
+        subgraph P1["Catalogue và tìm kiếm"]
+            direction TB
+            U01(["Xem trang chủ"])
+            U02(["Xem danh sách sách"])
+            U03(["Xem sách theo danh mục"])
+            U04(["Tìm kiếm và lọc sách"])
+            U05(["Xem chi tiết sách"])
+            U06(["Xem đánh giá sách"])
+        end
+
+        subgraph P2["Tài khoản"]
+            direction TB
+            U07(["Đăng ký tài khoản"])
+            U08(["Đăng nhập"])
+            U09(["Đăng xuất"])
+            U10(["Xác thực email"])
+            U11(["Quên và đặt lại mật khẩu"])
+            U12(["Đăng nhập bằng Google"])
+            U13(["Quản lý thông tin cá nhân"])
+            U14(["Quản lý địa chỉ giao hàng"])
+        end
+
+        subgraph P3["Mua hàng và thanh toán"]
+            direction TB
+            U15(["Quản lý giỏ hàng"])
+            U16(["Tiến hành checkout"])
+            U17(["Đặt hàng"])
+            U18(["Áp dụng voucher"])
+            U19(["Thanh toán COD"])
+            U20(["Thanh toán PayOS"])
+        end
+
+        subgraph P4["Đơn hàng và chăm sóc khách hàng"]
+            direction TB
+            U21(["Xem lịch sử đơn hàng"])
+            U22(["Xem chi tiết đơn hàng"])
+            U23(["Yêu cầu hủy đơn"])
+            U24(["Xác nhận đã nhận hàng"])
+            U25(["Yêu cầu trả hàng"])
+            U26(["Quản lý sách yêu thích"])
+            U27(["Gửi đánh giá sách"])
+        end
+
+        subgraph P5["Quản trị hệ thống"]
+            direction TB
+            U28(["Xem dashboard quản trị"])
+            U29(["Quản lý sách"])
+            U30(["Quản lý danh mục"])
+            U31(["Quản lý đơn hàng"])
+            U32(["Cập nhật trạng thái đơn hàng"])
+            U33(["Duyệt hủy và trả hàng"])
+            U34(["Quản lý khách hàng"])
+            U35(["Quản lý voucher"])
+            U36(["Quản lý thanh toán"])
+            U37(["Cấu hình hệ thống"])
+        end
+
+        subgraph P6["Báo cáo và thành viên"]
+            direction TB
+            U38(["Xem báo cáo tổng quan"])
+            U39(["Xem doanh thu và sách bán chạy"])
+            U40(["Xem báo cáo khách hàng"])
+            U41(["Đối soát thanh toán"])
+            U42(["Cập nhật hạng khách hàng"])
+            U43(["Cộng điểm thành viên"])
+            U44(["Điều chỉnh ví khách hàng"])
+        end
+    end
+
+    %% Catalogue
+    G --- U01
+    G --- U02
+    G --- U03
+    G --- U04
+    G --- U05
+    G --- U06
+    C --- U01
+    C --- U02
+    C --- U03
+    C --- U04
+    C --- U05
+    C --- U06
+    A --- U01
+    A --- U02
+    A --- U03
+    A --- U04
+    A --- U05
+
+    %% Account
+    G --- U07
+    G --- U08
+    G --- U11
+    G --- U12
+    C --- U09
+    C --- U13
+    C --- U14
+    GOOGLE --- U12
+    SMTP --- U10
+    SMTP --- U11
+
+    %% Shopping and payment
+    C --- U15
+    C --- U16
+    C --- U17
+    C --- U18
+    C --- U19
+    C --- U20
+    PAYOS --- U20
+
+    %% Customer care
+    C --- U21
+    C --- U22
+    C --- U23
+    C --- U24
+    C --- U25
+    C --- U26
+    C --- U27
+
+    %% Administration
+    A --- U28
+    A --- U29
+    A --- U30
+    A --- U31
+    A --- U32
+    A --- U33
+    A --- U34
+    A --- U35
+    A --- U36
+    A --- U37
+    A --- U38
+    A --- U39
+    A --- U40
+    A --- U41
+    A --- U44
+    SYS --- U42
+    SYS --- U43
+
+    %% Main include and extend relationships
+    U02 -.->|include| U04
+    U05 -.->|include| U06
+    U07 -.->|include| U10
+    U11 -.->|include| U10
+    U16 -.->|include| U17
+    U17 -.->|extend| U18
+    U17 -.->|extend| U19
+    U17 -.->|extend| U20
+    U22 -.->|include| U21
+    U27 -.->|include| U05
+    U31 -.->|include| U32
+    U33 -.->|include| U32
+    U38 -.->|include| U39
+    U38 -.->|include| U40
+    U38 -.->|include| U41
+
+    %% Styling
+    classDef guest fill:#fff7ed,stroke:#c2410c,color:#7c2d12,stroke-width:2px;
+    classDef customer fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:2px;
+    classDef admin fill:#ecfdf5,stroke:#047857,color:#064e3b,stroke-width:2px;
+    classDef external fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:2px;
+    classDef usecase fill:#ffffff,stroke:#64748b,color:#172033,stroke-width:1px;
+
+    class G guest;
+    class C customer;
+    class A admin;
+    class GOOGLE,PAYOS,SMTP,SYS external;
+    class U01,U02,U03,U04,U05,U06,U07,U08,U09,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20,U21,U22,U23,U24,U25,U26,U27,U28,U29,U30,U31,U32,U33,U34,U35,U36,U37,U38,U39,U40,U41,U42,U43,U44 usecase;
+
+    style SYSTEM fill:#f8fafc,stroke:#1e3a5f,stroke-width:3px
+    style P1 fill:#eff6ff,stroke:#60a5fa,stroke-width:1px
+    style P2 fill:#f0fdf4,stroke:#4ade80,stroke-width:1px
+    style P3 fill:#fff7ed,stroke:#fb923c,stroke-width:1px
+    style P4 fill:#fdf4ff,stroke:#c084fc,stroke-width:1px
+    style P5 fill:#ecfdf5,stroke:#34d399,stroke-width:1px
+    style P6 fill:#fefce8,stroke:#facc15,stroke-width:1px

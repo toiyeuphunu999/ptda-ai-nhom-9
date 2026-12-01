@@ -68,6 +68,10 @@ class Cart
         }
 
         foreach ($quantities as $bookId => $quantity) {
+            if ($removeId !== null && (int)$bookId === $removeId) {
+                continue;
+            }
+
             $book = $bookModel->findById((int)$bookId);
             $quantity = (int)$quantity;
 
