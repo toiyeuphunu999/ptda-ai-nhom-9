@@ -127,8 +127,9 @@ class Checkout
             try {
                 $settings = new SystemSetting($this->database);
                 $payos = new PayOSService($settings->payOSConfig());
+                $payOSOrderCode = $orderModel->ensurePayOSOrderCode((int)$order['id']);
                 $payment = $payos->createPaymentLink(
-                    (int)$order['id'],
+                    $payOSOrderCode,
                     (int)$order['total'],
                     'MB' . (int)$order['id'],
                     $name,
@@ -155,7 +156,7 @@ class Checkout
     public function cancelPayOS(int $orderCode, int $userId): void
     {
         $orderModel = new Order($this->database);
-        $order = $orderModel->findById($orderCode);
+        $order = $orderModel->findByPayOSOrderCode($orderCode);
         if ($order && (int)$order['user_id'] === $userId) {
             $orderModel->cancelForUser((int)$order['id'], $userId);
         }
@@ -198,7 +199,7 @@ class Checkout
         if (!preg_match('/^[0-9]+$/', $orderCode) || $amount === false) {
             throw new RuntimeException('Dữ liệu webhook thanh toán không hợp lệ.');
         }
-        $order = (new Order($this->database))->findById((int)$orderCode);
+        $order = (new Order($this->database))->findByPayOSOrderCode((int)$orderCode);
         if (!$order) {
             // PayOS gửi một giao dịch mẫu khi xác nhận webhook. Mã đơn mẫu
             // có thể chưa tồn tại trong database, nhưng payload đã có chữ ký
