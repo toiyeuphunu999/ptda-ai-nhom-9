@@ -143,6 +143,7 @@ class CartPageController extends Controller
             header('Content-Type: application/json; charset=utf-8');
             echo json_encode(array('success' => true));
         } catch (Throwable $exception) {
+            error_log('PayOS webhook lỗi: ' . $exception->getMessage());
             http_response_code(400);
             header('Content-Type: application/json; charset=utf-8');
             echo json_encode(array('success' => false));

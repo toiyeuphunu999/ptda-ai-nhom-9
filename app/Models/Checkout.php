@@ -200,7 +200,11 @@ class Checkout
         }
         $order = (new Order($this->database))->findById((int)$orderCode);
         if (!$order) {
-            throw new RuntimeException('Không tìm thấy đơn hàng.');
+            // PayOS gửi một giao dịch mẫu khi xác nhận webhook. Mã đơn mẫu
+            // có thể chưa tồn tại trong database, nhưng payload đã có chữ ký
+            // hợp lệ nên cần trả 2xx để PayOS ghi nhận webhook hoạt động.
+            error_log('PayOS webhook bỏ qua mã đơn chưa tồn tại: ' . $orderCode);
+            return;
         }
 
         (new Order($this->database))->markPayOSWebhook(
