@@ -87,7 +87,7 @@
       listbox.innerHTML = suggestions.map(function (item, index) {
         return '<a id="' + uid + '-' + index + '" class="u429-o relative flex min-h-11 items-center gap-3 rounded-lg px-2.5 text-[#475569] no-underline transition duration-200 [transition-timing-function:cubic-bezier(.3,1.4,.5,1)] hover:bg-[#f8fafc]" href="' + escapeHtml(item.href) + '" role="option" aria-selected="false" data-search-option>' +
           '<span class="grid size-8 shrink-0 place-items-center rounded-lg bg-[#f1f5f9] text-[#64748b]"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span></span>' +
-          '<span class="min-w-0 flex-1 truncate text-sm">' + highlight(item.title, query) + '<small class="mt-0.5 block truncate text-xs text-[#64748b]">' + escapeHtml(item.author || 'Sách Mộc Bản') + '</small></span>' +
+          '<span class="min-w-0 flex-1 truncate text-sm">' + highlight(item.title, query) + '<small class="mt-0.5 block truncate text-xs text-[#64748b]">' + escapeHtml(item.author || 'Sách BookFlower') + '</small></span>' +
           '<span class="u429-en material-symbols-outlined grid size-5 shrink-0 scale-75 place-items-center text-[16px] text-[#64748b] leading-none opacity-0 transition duration-300 [transition-timing-function:cubic-bezier(.34,1.7,.5,1)]" data-search-enter aria-hidden="true">keyboard_return</span>' +
           '</a>';
       }).join('');

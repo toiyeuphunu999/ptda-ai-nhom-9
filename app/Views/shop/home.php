@@ -4,7 +4,7 @@
         <div class="relative flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[32px] bg-[#152238] p-10 text-white shadow-[0_26px_55px_-34px_rgba(21,34,56,.8)] max-[560px]:min-h-[350px] max-[560px]:p-6">
             <div class="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[#c2410c]/20 blur-3xl"></div>
             <div>
-                <p class="mb-4 text-[11px] font-bold uppercase tracking-[.16em] text-[#fdba74]">Lễ hội sách Mộc Bản</p>
+                <p class="mb-4 text-[11px] font-bold uppercase tracking-[.16em] text-[#fdba74]">Lễ hội sách BookFlower</p>
                 <h1 class="relative max-w-2xl text-[clamp(2.25rem,4.5vw,4.4rem)] font-semibold leading-[1.04] tracking-[-.055em]">Ưu đãi tới 50% cho những đầu sách tinh hoa</h1>
                 <p class="mt-5 max-w-xl text-[15px] leading-7 text-[#dce9ff]">Khám phá những cuốn sách phù hợp với nhịp đọc của bạn, từ văn học, kỹ năng đến công nghệ.</p>
             </div>

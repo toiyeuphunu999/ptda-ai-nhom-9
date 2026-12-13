@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'name' => 'Nhà sách Mộc Bản',
+    'name' => 'Nhà sách BookFlower',
     'base_url' => '/',
     'production' => true,
     'payos' => [
@@ -19,6 +19,6 @@ return [
     ],
     'mail' => [
         'from' => getenv('MAIL_FROM') ?: 'no-reply@localhost',
-        'from_name' => getenv('MAIL_FROM_NAME') ?: 'Nhà sách Mộc Bản',
+        'from_name' => getenv('MAIL_FROM_NAME') ?: 'Nhà sách BookFlower',
     ],
 ];

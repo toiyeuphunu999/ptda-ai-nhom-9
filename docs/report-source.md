@@ -1,8 +1,8 @@
-# Báo cáo đồ án — Website bán sách trực tuyến Mộc Bản
+# Báo cáo đồ án — Website bán sách trực tuyến BookFlower
 
 ## 1. Giới thiệu
 
-Mộc Bản là website bán sách trực tuyến viết bằng PHP 8.x theo kiến trúc MVC tự xây dựng. Giao diện tiếng Việt, tiền tệ VNĐ, chạy trên Apache và dùng MySQL qua PDO Prepared Statements.
+BookFlower là website bán sách trực tuyến viết bằng PHP 8.x theo kiến trúc MVC tự xây dựng. Giao diện tiếng Việt, tiền tệ VNĐ, chạy trên Apache và dùng MySQL qua PDO Prepared Statements.
 
 ## 2. Phạm vi chức năng
 

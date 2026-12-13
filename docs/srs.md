@@ -1,8 +1,8 @@
-# SRS — Nhà sách Mộc Bản (WEB212)
+# SRS — Nhà sách BookFlower (WEB212)
 
 ## 1. Phạm vi
 
-Mộc Bản là website bán sách trực tuyến bằng PHP 8.x, OOP, MVC, MySQL/PDO và Apache. Phiên bản hiện tại hỗ trợ catalogue, tài khoản, giỏ hàng Session, đặt hàng COD/PayOS, voucher, đánh giá, wishlist, địa chỉ nhận hàng, điểm thành viên, phân hạng khách hàng và khu vực quản trị.
+BookFlower là website bán sách trực tuyến bằng PHP 8.x, OOP, MVC, MySQL/PDO và Apache. Phiên bản hiện tại hỗ trợ catalogue, tài khoản, giỏ hàng Session, đặt hàng COD/PayOS, voucher, đánh giá, wishlist, địa chỉ nhận hàng, điểm thành viên, phân hạng khách hàng và khu vực quản trị.
 
 Google OAuth, SMTP và PayOS đã có flow/adapter ở tầng ứng dụng nhưng cần credential và runtime test theo môi trường. API công khai, AI recommendation và biến thể size/màu/phiên bản sách chưa thuộc phạm vi. Database có cấu trúc thanh toán để lưu phương thức, giao dịch và đối soát.
 

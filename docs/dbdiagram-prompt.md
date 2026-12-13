@@ -1,6 +1,6 @@
-# Prompt cho dbdiagram.io — Nhà sách Mộc Bản
+# Prompt cho dbdiagram.io — Nhà sách BookFlower
 
-Dựa đúng vào `database/schema.sql`, các migration `database/migrations/002`–`017`, `docs/srs.md` và `docs/erd.md`, hãy tạo **DBML hoàn chỉnh** để dán vào dbdiagram.io cho database hiện tại của website bán sách Mộc Bản.
+Dựa đúng vào `database/schema.sql`, các migration `database/migrations/002`–`017`, `docs/srs.md` và `docs/erd.md`, hãy tạo **DBML hoàn chỉnh** để dán vào dbdiagram.io cho database hiện tại của website bán sách BookFlower.
 
 Yêu cầu:
 1. Giữ đúng các bảng hiện tại: users, customer_tiers, user_addresses, system_settings, categories, books, wishlists, orders, order_items, payments, order_status_history, vouchers, reviews, password_reset_tokens, member_point_transactions, wallet_transactions.

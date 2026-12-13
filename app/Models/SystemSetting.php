@@ -71,7 +71,7 @@ final class SystemSetting
         }
         $fromName = $this->configValue('MAIL_FROM_NAME');
         if ($fromName === '') {
-            $fromName = 'Nhà sách Mộc Bản';
+            $fromName = 'Nhà sách BookFlower';
         }
         return [
             'host' => $this->configValue('MAIL_SMTP_HOST'),

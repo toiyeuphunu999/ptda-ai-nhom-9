@@ -11,7 +11,7 @@ INSERT INTO categories (name, slug, description) VALUES
 ON DUPLICATE KEY UPDATE name = VALUES(name), description = VALUES(description);
 
 INSERT INTO books (category_id, title, slug, author, publisher, price, original_price, description, cover, stock_quantity, status)
-    SELECT c.id, v.title, v.slug, v.author, 'Nhà sách Mộc Bản', v.price, v.original_price, v.description, NULL, v.stock, 'published'
+    SELECT c.id, v.title, v.slug, v.author, 'Nhà sách BookFlower', v.price, v.original_price, v.description, NULL, v.stock, 'published'
 FROM categories c JOIN (
     SELECT 'van-hoc' category_slug, 'Hà Nội bốn mùa' title, 'Nguyễn Nhật Ánh' author, 'ha-noi-bon-mua' slug, 89000 price, 105000 original_price, 'Một lát cắt dịu dàng về ký ức và những cuộc gặp gỡ ở Hà Nội.' description, 18 stock UNION ALL
     SELECT 'van-hoc','Mắt biếc','Nguyễn Nhật Ánh','mat-biec',99000,120000,'Câu chuyện tuổi thơ và tình yêu trong trẻo.',25 UNION ALL

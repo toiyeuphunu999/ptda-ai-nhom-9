@@ -1,4 +1,4 @@
-# Nhà sách Mộc Bản — WEB212
+# Nhà sách BookFlower — WEB212
 
 Website bán sách trực tuyến bằng PHP 8.x, MySQL và Apache. Project dùng MVC tự xây dựng, front controller tại `public/index.php`, PDO prepared statements và Tailwind CSS được build ở thời điểm phát triển.
 

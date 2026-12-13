@@ -1,4 +1,4 @@
-// Nhà sách Mộc Bản - WEB212
+// Nhà sách BookFlower - WEB212
 // DBML đối chiếu database/schema.sql và migrations 002-017.
 // Tiền tệ lưu bằng INT VNĐ. Các view báo cáo đang comment trong SQL nên không khai báo ở đây.
 

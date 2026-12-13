@@ -1,8 +1,8 @@
 <?php
 use App\Helpers\ViewHelper;
 
-$pageTitle = $pageTitle ?? $title ?? 'Nhà sách Mộc Bản';
-$pageDescription = $pageDescription ?? 'Nhà sách Mộc Bản - tìm và đặt sách trực tuyến.';
+$pageTitle = $pageTitle ?? $title ?? 'Nhà sách BookFlower';
+$pageDescription = $pageDescription ?? 'Nhà sách BookFlower - tìm và đặt sách trực tuyến.';
 $canonicalPath = $canonicalPath ?? (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 ?>
 <!doctype html>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
-  <title id="title">Wireframe khu vực quản trị Mộc Bản</title>
+  <title id="title">Wireframe khu vực quản trị BookFlower</title>
   <desc id="desc">Bố cục sidebar, thống kê và bảng dữ liệu quản trị.</desc>
   <rect width="1200" height="760" fill="#f8f6f0"/>
   <g stroke="#63706a" stroke-width="2" fill="none">
@@ -20,7 +20,7 @@
     <line x1="980" y1="285" x2="980" y2="665"/>
   </g>
   <g font-family="Arial, sans-serif">
-    <g fill="#fff"><text x="60" y="75" font-size="20" font-weight="700">MỘC BẢN</text><text x="60" y="120" font-size="15">Tổng quan</text><text x="60" y="160" font-size="15">Sách</text><text x="60" y="200" font-size="15">Danh mục</text><text x="60" y="240" font-size="15">Đơn hàng</text><text x="60" y="280" font-size="15">Khách hàng</text></g>
+    <g fill="#fff"><text x="60" y="75" font-size="20" font-weight="700">BOOKFLOWER</text><text x="60" y="120" font-size="15">Tổng quan</text><text x="60" y="160" font-size="15">Sách</text><text x="60" y="200" font-size="15">Danh mục</text><text x="60" y="240" font-size="15">Đơn hàng</text><text x="60" y="280" font-size="15">Khách hàng</text></g>
     <g fill="#24312d"><text x="310" y="78" font-size="22" font-weight="700">Khu vực quản trị</text><text x="305" y="205" font-size="18">Số sách</text><text x="535" y="205" font-size="18">Danh mục</text><text x="765" y="205" font-size="18">Đơn hàng</text><text x="995" y="205" font-size="18">Khách hàng</text><text x="310" y="325" font-size="18" font-weight="700">Bảng dữ liệu</text><text x="310" y="380" font-size="15">Tên / mã</text><text x="530" y="380" font-size="15">Trạng thái</text><text x="790" y="380" font-size="15">Ngày</text><text x="1010" y="380" font-size="15">Thao tác</text><text x="30" y="748" font-size="14">Wireframe tham chiếu — UI thật nằm trong app/Views/admin.</text></g>
   </g>
 </svg>
