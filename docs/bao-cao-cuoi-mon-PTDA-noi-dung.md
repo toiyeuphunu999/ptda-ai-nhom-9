@@ -1,6 +1,6 @@
 # BÁO CÁO DỰ ÁN 1
 
-## WEBSITE BÁN SÁCH TRỰC TUYẾN MỘC BẢN
+## WEBSITE BÁN SÁCH TRỰC TUYẾN BOOKFLOWER
 
 **Giảng viên hướng dẫn:** ngocnv34  
 **Sinh viên thực hiện:**
@@ -17,7 +17,7 @@
 
 Trong những năm gần đây, thương mại điện tử đã trở thành một phần quan trọng trong hoạt động kinh doanh và mua sắm. Đối với lĩnh vực kinh doanh sách, website bán hàng trực tuyến giúp khách hàng dễ dàng tìm kiếm, xem thông tin, lựa chọn và đặt mua sách mà không cần đến trực tiếp cửa hàng.
 
-Xuất phát từ nhu cầu đó, nhóm thực hiện đề tài “Website bán sách trực tuyến Mộc Bản”. Đây là hệ thống được xây dựng nhằm mô phỏng quy trình hoạt động của một nhà sách trực tuyến, bao gồm catalogue sách, tìm kiếm, tài khoản khách hàng, giỏ hàng, đặt hàng, thanh toán, quản lý đơn hàng và khu vực quản trị.
+Xuất phát từ nhu cầu đó, nhóm thực hiện đề tài “Website bán sách trực tuyến BookFlower”. Đây là hệ thống được xây dựng nhằm mô phỏng quy trình hoạt động của một nhà sách trực tuyến, bao gồm catalogue sách, tìm kiếm, tài khoản khách hàng, giỏ hàng, đặt hàng, thanh toán, quản lý đơn hàng và khu vực quản trị.
 
 Trong quá trình thực hiện, nhóm áp dụng PHP 8.x, lập trình hướng đối tượng, kiến trúc MVC, MySQL, PDO Prepared Statements, Apache/Laragon, Tailwind CSS và JavaScript. Hệ thống được thiết kế theo hướng dễ mở rộng, có phân quyền giữa khách vãng lai, khách hàng và quản trị viên.
 
@@ -29,9 +29,9 @@ Báo cáo trình bày quá trình phân tích, thiết kế, triển khai và ki
 
 ## 1.1. Tên đề tài
 
-**Website bán sách trực tuyến Mộc Bản.**
+**Website bán sách trực tuyến BookFlower.**
 
-Mộc Bản là website thương mại điện tử chuyên bán sách. Hệ thống cho phép người dùng xem catalogue, tìm kiếm sách, quản lý giỏ hàng, đặt hàng và theo dõi đơn hàng. Quản trị viên có thể quản lý nội dung sách, danh mục, khách hàng, voucher, đơn hàng, thanh toán và cấu hình hệ thống.
+BookFlower là website thương mại điện tử chuyên bán sách. Hệ thống cho phép người dùng xem catalogue, tìm kiếm sách, quản lý giỏ hàng, đặt hàng và theo dõi đơn hàng. Quản trị viên có thể quản lý nội dung sách, danh mục, khách hàng, voucher, đơn hàng, thanh toán và cấu hình hệ thống.
 
 ## 1.2. Lý do chọn đề tài
 
@@ -110,7 +110,7 @@ Các mục tiêu cụ thể:
 
 Nếu chỉ quản lý bằng phương pháp thủ công, nhà sách sẽ gặp khó khăn trong việc cập nhật thông tin sách, theo dõi tồn kho, lưu lịch sử mua hàng và xử lý đơn hàng. Khách hàng cũng phải mất nhiều thời gian để tìm sách và không thể theo dõi đơn hàng một cách thuận tiện.
 
-Website Mộc Bản giải quyết bài toán bằng cách tập trung các nghiệp vụ vào một hệ thống:
+Website BookFlower giải quyết bài toán bằng cách tập trung các nghiệp vụ vào một hệ thống:
 
 - Dữ liệu sách được lưu trong database.
 - Sách được phân loại theo danh mục.
@@ -253,7 +253,195 @@ Website Mộc Bản giải quyết bài toán bằng cách tập trung các nghi
 | UC-14 | Thanh toán và đối soát | Customer, PayOS, Admin |
 | UC-15 | Báo cáo và phân hạng khách hàng | System, Admin |
 
-**[CHÈN HÌNH 2.1: Use Case Diagram từ file `docs/use-case-diagram.mmd`]**
+## 2.5. Mô tả nội dung và chức năng của các use case
+
+Phần này mô tả điều kiện thực hiện, luồng xử lý chính và kết quả của các use case trong hệ thống BookFlower.
+
+### 2.5.1. UC-01 – Duyệt catalogue
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Guest, Customer, Admin |
+| Tiền điều kiện | Người dùng truy cập website. |
+| Mục đích | Xem danh sách sách đang được kinh doanh. |
+| Luồng chính | Mở trang chủ hoặc `/books` → hệ thống tải sách đang xuất bản → người dùng xem, lọc, sắp xếp hoặc chuyển trang. |
+| Hậu điều kiện | Danh sách sách phù hợp được hiển thị. |
+
+### 2.5.2. UC-02 – Xem chi tiết sách
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Guest, Customer, Admin |
+| Tiền điều kiện | Sách tồn tại và có đường dẫn hợp lệ. |
+| Mục đích | Xem thông tin chi tiết trước khi mua. |
+| Luồng chính | Chọn một sách → hệ thống lấy thông tin sách, giá, tồn kho và đánh giá → hiển thị trang chi tiết. |
+| Hậu điều kiện | Người dùng có thể thêm sách vào giỏ hoặc xem đánh giá. |
+
+### 2.5.3. UC-03 – Tìm kiếm sách
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Guest, Customer, Admin |
+| Tiền điều kiện | Người dùng nhập từ khóa hoặc điều kiện lọc. |
+| Mục đích | Tìm nhanh sách theo nhu cầu. |
+| Luồng chính | Nhập tên sách hoặc tác giả → gửi yêu cầu tìm kiếm → hệ thống truy vấn dữ liệu → hiển thị kết quả và bộ lọc. |
+| Hậu điều kiện | Danh sách kết quả phù hợp được hiển thị hoặc hiển thị trạng thái không có kết quả. |
+
+### 2.5.4. UC-04 – Đăng ký, đăng nhập và xác thực
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Guest |
+| Tiền điều kiện | Người dùng chưa đăng nhập; đăng ký cần email chưa tồn tại. |
+| Mục đích | Tạo và xác thực tài khoản để sử dụng chức năng mua hàng. |
+| Luồng chính | Đăng ký hoặc nhập thông tin đăng nhập → hệ thống kiểm tra dữ liệu → tạo session khi hợp lệ → gửi email xác thực hoặc điều hướng vào tài khoản. |
+| Hậu điều kiện | Người dùng đăng nhập thành công hoặc nhận được thông báo lỗi hợp lệ. |
+
+### 2.5.5. UC-05 – Quản lý giỏ hàng
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Customer |
+| Tiền điều kiện | Sách còn được bán và người dùng có thể truy cập giỏ hàng. |
+| Mục đích | Thêm, cập nhật hoặc xóa sản phẩm trước khi đặt hàng. |
+| Luồng chính | Thêm sách → mở giỏ hàng → thay đổi số lượng hoặc xóa sản phẩm → hệ thống tính lại tổng tiền. |
+| Hậu điều kiện | Giỏ hàng lưu đúng sản phẩm và số lượng mới nhất. |
+
+### 2.5.6. UC-06 – Checkout COD/PayOS
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Customer |
+| Tiền điều kiện | Người dùng đã đăng nhập, giỏ hàng có sản phẩm và sản phẩm còn đủ tồn kho. |
+| Mục đích | Tạo đơn hàng và chọn phương thức thanh toán. |
+| Luồng chính | Mở checkout → chọn hoặc nhập địa chỉ → áp dụng voucher → chọn COD hoặc PayOS → xác nhận đặt hàng → hệ thống tạo đơn trong transaction. |
+| Hậu điều kiện | Đơn hàng được tạo; với PayOS, người dùng được chuyển tới liên kết thanh toán. |
+
+### 2.5.7. UC-07 – Xem lịch sử đơn hàng
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Customer |
+| Tiền điều kiện | Người dùng đã đăng nhập. |
+| Mục đích | Theo dõi các đơn hàng đã tạo. |
+| Luồng chính | Mở `/orders` → hệ thống lấy đơn theo `user_id` → người dùng chọn một đơn để xem chi tiết. |
+| Hậu điều kiện | Chỉ các đơn thuộc tài khoản hiện tại được hiển thị. |
+
+### 2.5.8. UC-08 – Quản lý địa chỉ và wishlist
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Customer |
+| Tiền điều kiện | Người dùng đã đăng nhập. |
+| Mục đích | Lưu địa chỉ nhận hàng và sách yêu thích. |
+| Luồng chính | Thêm, sửa, xóa hoặc chọn địa chỉ mặc định; thêm hoặc xóa sách khỏi wishlist. |
+| Hậu điều kiện | Dữ liệu địa chỉ và wishlist được lưu theo đúng tài khoản. |
+
+### 2.5.9. UC-09 – Đánh giá sách
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Customer |
+| Tiền điều kiện | Người dùng đã mua sách và đơn hàng đủ điều kiện đánh giá. |
+| Mục đích | Gửi nhận xét và điểm đánh giá cho sách. |
+| Luồng chính | Mở chi tiết sách hoặc lịch sử đơn → nhập điểm và nội dung → hệ thống kiểm tra quyền đánh giá và dữ liệu → lưu đánh giá. |
+| Hậu điều kiện | Đánh giá hợp lệ được lưu và có thể hiển thị công khai. |
+
+### 2.5.10. UC-10 – Quản lý sách và danh mục
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Admin |
+| Tiền điều kiện | Admin đã đăng nhập và vượt qua kiểm tra quyền. |
+| Mục đích | Quản lý dữ liệu catalogue. |
+| Luồng chính | Mở trang quản trị → thêm, sửa, xóa sách hoặc danh mục → hệ thống kiểm tra dữ liệu → lưu thay đổi. |
+| Hậu điều kiện | Catalogue được cập nhật và phản ánh ở khu vực phù hợp. |
+
+### 2.5.11. UC-11 – Quản lý đơn hàng
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Admin |
+| Tiền điều kiện | Admin đã đăng nhập. |
+| Mục đích | Theo dõi và xử lý vòng đời đơn hàng. |
+| Luồng chính | Xem danh sách → mở chi tiết → cập nhật trạng thái → duyệt hoặc từ chối yêu cầu hủy/trả hàng → hệ thống ghi lịch sử. |
+| Hậu điều kiện | Trạng thái đơn và lịch sử xử lý được cập nhật. |
+
+### 2.5.12. UC-12 – Quản lý khách hàng
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Admin |
+| Tiền điều kiện | Admin đã đăng nhập. |
+| Mục đích | Theo dõi hồ sơ, quyền mua hàng và giao dịch của khách hàng. |
+| Luồng chính | Tìm khách hàng → xem chi tiết → cập nhật hồ sơ, trạng thái mua hàng hoặc ví theo quyền được cấp. |
+| Hậu điều kiện | Thông tin khách hàng và lịch sử điều chỉnh được lưu lại. |
+
+### 2.5.13. UC-13 – Quản lý voucher
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Admin |
+| Tiền điều kiện | Admin đã đăng nhập. |
+| Mục đích | Tạo và quản lý mã giảm giá. |
+| Luồng chính | Nhập mã, loại giảm, giá trị, thời hạn và giới hạn sử dụng → hệ thống kiểm tra → lưu hoặc xóa voucher. |
+| Hậu điều kiện | Voucher có thể được kiểm tra và áp dụng tại checkout theo điều kiện. |
+
+### 2.5.14. UC-14 – Thanh toán và đối soát
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | Customer, PayOS, Admin |
+| Tiền điều kiện | Đơn hàng đã được tạo; PayOS cần cấu hình credential hợp lệ. |
+| Mục đích | Tạo, cập nhật và kiểm tra trạng thái thanh toán. |
+| Luồng chính | Customer chọn PayOS → hệ thống tạo payment link → PayOS gọi return/webhook → hệ thống xác thực dữ liệu → Admin xem danh sách thanh toán và đối soát. |
+| Hậu điều kiện | Trạng thái payment và đơn hàng được cập nhật theo kết quả xác thực. |
+
+### 2.5.15. UC-15 – Báo cáo và phân hạng khách hàng
+
+| Nội dung | Mô tả |
+|---|---|
+| Tác nhân | System, Admin |
+| Tiền điều kiện | Database có dữ liệu đơn hàng, khách hàng và giao dịch. |
+| Mục đích | Tổng hợp doanh thu, khách hàng và phân hạng thành viên. |
+| Luồng chính | Hệ thống tổng hợp dữ liệu → tính chỉ số báo cáo và điều kiện phân hạng → Admin xem kết quả trong dashboard/report. |
+| Hậu điều kiện | Báo cáo và hạng khách hàng được hiển thị theo dữ liệu hiện tại. |
+
+## 2.6. Ma trận phân quyền chức năng
+
+| Chức năng | Guest | Customer | Admin | PayOS/System |
+|---|:---:|:---:|:---:|:---:|
+| Duyệt catalogue, xem chi tiết, tìm kiếm | ✓ | ✓ | ✓ |  |
+| Đăng ký, đăng nhập, xác thực tài khoản | ✓ |  |  |  |
+| Quản lý giỏ hàng và checkout |  | ✓ |  |  |
+| Xem lịch sử và chi tiết đơn hàng |  | ✓ | ✓ |  |
+| Quản lý địa chỉ và wishlist |  | ✓ |  |  |
+| Gửi đánh giá sách |  | ✓ |  |  |
+| Quản lý sách và danh mục |  |  | ✓ |  |
+| Quản lý đơn hàng, hủy và trả hàng |  |  | ✓ |  |
+| Quản lý khách hàng và voucher |  |  | ✓ |  |
+| Tạo/cập nhật thanh toán PayOS |  | ✓ | ✓ | ✓ |
+| Báo cáo doanh thu và phân hạng |  |  | ✓ | ✓ |
+
+## 2.7. Biểu đồ Use Case tổng quát
+
+**[CHÈN HÌNH 2.1: Biểu đồ Use Case tổng quát từ file `docs/use-case-diagram.mmd`]**
+
+Biểu đồ tổng quát thể hiện ba nhóm người dùng chính là Guest, Customer và Admin; PayOS và System là tác nhân hỗ trợ cho thanh toán, báo cáo và phân hạng khách hàng.
+
+## 2.8. Biểu đồ Use Case phân rã
+
+Có thể tách biểu đồ tổng quát thành các biểu đồ nhỏ để trình bày rõ hơn:
+
+1. **[CHÈN HÌNH 2.2: Phân rã catalogue và tìm kiếm]**
+2. **[CHÈN HÌNH 2.3: Phân rã tài khoản và xác thực]**
+3. **[CHÈN HÌNH 2.4: Phân rã giỏ hàng và checkout]**
+4. **[CHÈN HÌNH 2.5: Phân rã đơn hàng, wishlist và đánh giá]**
+5. **[CHÈN HÌNH 2.6: Phân rã quản lý sách và danh mục]**
+6. **[CHÈN HÌNH 2.7: Phân rã quản lý đơn hàng và thanh toán]**
+7. **[CHÈN HÌNH 2.8: Phân rã quản lý khách hàng, voucher và báo cáo]**
+
+Các biểu đồ phân rã cần thống nhất tên use case với bảng tại mục 2.4 và route thực tế trong `config/routes.php`.
 
 ---
 
@@ -621,7 +809,7 @@ Các credential không được ghi trực tiếp vào source code hoặc commit
 
 ## 7.1. Kết quả đạt được
 
-Sau quá trình thực hiện, nhóm đã xây dựng được website bán sách trực tuyến Mộc Bản bằng PHP 8.x theo kiến trúc MVC. Hệ thống có các nhóm chức năng chính gồm catalogue, tìm kiếm, tài khoản, giỏ hàng, checkout, đơn hàng, wishlist, đánh giá và khu vực quản trị.
+Sau quá trình thực hiện, nhóm đã xây dựng được website bán sách trực tuyến BookFlower bằng PHP 8.x theo kiến trúc MVC. Hệ thống có các nhóm chức năng chính gồm catalogue, tìm kiếm, tài khoản, giỏ hàng, checkout, đơn hàng, wishlist, đánh giá và khu vực quản trị.
 
 Về phía khách hàng, website hỗ trợ xem sách, tìm kiếm, đăng ký, đăng nhập, quản lý địa chỉ, thêm sách vào giỏ, đặt hàng, theo dõi đơn hàng và đánh giá sách đã mua. Hệ thống cũng có mô hình voucher, điểm thành viên, phân hạng khách hàng và wishlist.
 
@@ -731,7 +919,7 @@ Không tự điền chữ ký hoặc phần việc nếu chưa được các th�
 # TÀI LIỆU THAM KHẢO
 
 1. Tài liệu hướng dẫn môn học trong `Guide.pdf`.
-2. `README.md` của project Mộc Bản.
+2. `README.md` của project BookFlower.
 3. `docs/srs.md` – Software Requirements Specification.
 4. `docs/use-cases.md` – Use Cases.
 5. `docs/erd.md` – Entity Relationship Diagram.

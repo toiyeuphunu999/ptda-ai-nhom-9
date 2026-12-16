@@ -4,33 +4,63 @@
 !.env.example
 /storage/app.key
 
-# PHP dependencies and local tooling
+# PHP / Composer dependencies and local tooling
 /vendor/
+composer.phar
 /.phpunit.result.cache
+/.phpunit.cache/
+/.php-cs-fixer.cache
 /coverage/
 
-# Node/Tailwind dependencies and caches
+# Node / npm / Tailwind dependencies and caches
 /node_modules/
 /.npm/
+/.eslintcache
+/.stylelintcache
+/.nyc_output/
+/.cache/
 /.parcel-cache/
 /.vite/
+/.temp/
+/.turbo/
+*.tsbuildinfo
+*.tgz
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+*.pid
+*.pid.lock
+.node_repl_history
+.yarn-integrity
+.pnpm-store/
+.pnp.*
 
 # Runtime data
 /storage/logs/
 /storage/cache/
 /storage/returns/*
 !/storage/returns/.htaccess
+/storage/*.log
 
-# Local IDE and operating-system files
+# Local IDE files
 .idea/
 .vscode/
 *.code-workspace
 .fleet/
+
+# Operating-system files
 .DS_Store
 Thumbs.db
-desktop.ini
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
 
 # Temporary/editor files
+*~
 *.tmp
 *.temp
 *.swp

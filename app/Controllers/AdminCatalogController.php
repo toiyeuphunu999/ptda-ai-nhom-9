@@ -12,29 +12,39 @@ use Throwable;
 
 class AdminCatalogController extends AdminController
 {
+    private function bookModel(): Book
+    {
+        return new Book($this->database());
+    }
+
+    private function categoryModel(): Category
+    {
+        return new Category($this->database());
+    }
+
     public function books(): void
     {
         $this->authorize();
-        $data = array('title' => 'Quản lý sách');
-        $data['books'] = (new Book($this->database()))->allForAdmin();
+        $data = ['title' => 'Quản lý sách'];
+        $data['books'] = $this->bookModel()->allForAdmin();
         $this->view->render('admin/books', $data, 'admin');
     }
 
     public function bookCreate(): void
     {
         $this->authorize();
-        $data = array('title' => 'Thêm sách');
-        $data['categories'] = (new Category($this->database()))->all();
+        $data = ['title' => 'Thêm sách'];
+        $data['categories'] = $this->categoryModel()->all();
         $this->view->render('admin/book_form', $data, 'admin');
     }
 
     public function bookEdit(string $id): void
     {
         $this->authorize();
-        $bookModel = new Book($this->database());
-        $data = array('title' => 'Chỉnh sửa sách');
+        $bookModel = $this->bookModel();
+        $data = ['title' => 'Chỉnh sửa sách'];
         $data['book'] = $bookModel->findById((int)$id);
-        $data['categories'] = (new Category($this->database()))->all();
+        $data['categories'] = $this->categoryModel()->all();
         $this->view->render('admin/book_form', $data, 'admin');
     }
 
@@ -43,14 +53,14 @@ class AdminCatalogController extends AdminController
         $this->authorize();
         try {
             Csrf::verify($_POST['_csrf'] ?? null);
-            $bookModel = new Book($this->database());
+            $bookModel = $this->bookModel();
             $bookModel->create($bookModel->dataFromInput($_POST));
             Session::flash('success', 'Đã thêm sách thành công.');
             header('Location: /admin/books');
         } catch (Throwable $exception) {
-            $data = array('title' => 'Thêm sách');
+            $data = ['title' => 'Thêm sách'];
             $data['error'] = $exception->getMessage();
-            $data['categories'] = (new Category($this->database()))->all();
+            $data['categories'] = $this->categoryModel()->all();
             $this->view->render('admin/book_form', $data, 'admin');
         }
     }
@@ -60,16 +70,16 @@ class AdminCatalogController extends AdminController
         $this->authorize();
         try {
             Csrf::verify($_POST['_csrf'] ?? null);
-            $bookModel = new Book($this->database());
+            $bookModel = $this->bookModel();
             $bookModel->update((int)$id, $bookModel->dataFromInput($_POST));
             Session::flash('success', 'Đã cập nhật sách thành công.');
             header('Location: /admin/books');
         } catch (Throwable $exception) {
-            $bookModel = new Book($this->database());
-            $data = array('title' => 'Chỉnh sửa sách');
+            $bookModel = $this->bookModel();
+            $data = ['title' => 'Chỉnh sửa sách'];
             $data['error'] = $exception->getMessage();
             $data['book'] = $bookModel->findById((int)$id);
-            $data['categories'] = (new Category($this->database()))->all();
+            $data['categories'] = $this->categoryModel()->all();
             $this->view->render('admin/book_form', $data, 'admin');
         }
     }
@@ -78,7 +88,7 @@ class AdminCatalogController extends AdminController
     {
         $this->authorize();
         Csrf::verify($_POST['_csrf'] ?? null);
-        (new Book($this->database()))->delete((int)$id);
+        $this->bookModel()->delete((int)$id);
         Session::flash('success', 'Đã xóa sách thành công.');
         header('Location: /admin/books');
     }
@@ -86,8 +96,8 @@ class AdminCatalogController extends AdminController
     public function categories(): void
     {
         $this->authorize();
-        $data = array('title' => 'Danh mục');
-        $data['categories'] = (new Category($this->database()))->all();
+        $data = ['title' => 'Danh mục'];
+        $data['categories'] = $this->categoryModel()->all();
         $this->view->render('admin/categories', $data, 'admin');
     }
 
@@ -96,7 +106,7 @@ class AdminCatalogController extends AdminController
         $this->authorize();
         try {
             Csrf::verify($_POST['_csrf'] ?? null);
-            $categoryModel = new Category($this->database());
+            $categoryModel = $this->categoryModel();
             $category = $categoryModel->dataFromInput($_POST);
             $categoryModel->create($category[0], $category[1], $category[2]);
             Session::flash('success', 'Đã thêm danh mục thành công.');
@@ -111,7 +121,7 @@ class AdminCatalogController extends AdminController
         $this->authorize();
         try {
             Csrf::verify($_POST['_csrf'] ?? null);
-            $categoryModel = new Category($this->database());
+            $categoryModel = $this->categoryModel();
             $category = $categoryModel->dataFromInput($_POST);
             $categoryModel->update((int)$id, $category[0], $category[1], $category[2]);
             Session::flash('success', 'Đã cập nhật danh mục thành công.');
@@ -125,7 +135,7 @@ class AdminCatalogController extends AdminController
     {
         $this->authorize();
         Csrf::verify($_POST['_csrf'] ?? null);
-        (new Category($this->database()))->delete((int)$id);
+        $this->categoryModel()->delete((int)$id);
         Session::flash('success', 'Đã xóa danh mục thành công.');
         header('Location: /admin/categories');
     }
@@ -133,9 +143,9 @@ class AdminCatalogController extends AdminController
     private function showCategoryError(string $error): void
     {
         http_response_code(422);
-        $data = array('title' => 'Danh mục');
+        $data = ['title' => 'Danh mục'];
         $data['error'] = $error;
-        $data['categories'] = (new Category($this->database()))->all();
+        $data['categories'] = $this->categoryModel()->all();
         $this->view->render('admin/categories', $data, 'admin');
     }
 }

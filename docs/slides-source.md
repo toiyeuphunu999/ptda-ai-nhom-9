@@ -1,8 +1,8 @@
-# Nội dung slide bảo vệ — Website bán sách Mộc Bản
+# Nội dung slide bảo vệ — Website bán sách BookFlower
 
 ## Slide 1 — Đề tài
 
-Website bán sách trực tuyến Mộc Bản — WEB212.
+Website bán sách trực tuyến BookFlower — WEB212.
 
 ## Slide 2 — Bài toán và mục tiêu
 

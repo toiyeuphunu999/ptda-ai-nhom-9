@@ -1,4 +1,4 @@
-# ERD — Nhà sách Mộc Bản
+# ERD — Nhà sách BookFlower
 
 Tài liệu này mô tả schema thực tế trong `database/schema.sql` sau các migration `002`–`017`. Báo cáo hiện chạy bằng truy vấn trong `app/Models/Order.php`; các view báo cáo trong SQL chỉ là mẫu comment, không được tạo tự động.
 

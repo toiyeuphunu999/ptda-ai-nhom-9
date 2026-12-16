@@ -18,7 +18,7 @@ $accountLabel = is_array($headerUser) ? 'Tài khoản' : 'Đăng nhập';
     <div class="border-b border-[#eef0f2] bg-white">
         <div class="mx-auto flex min-h-[82px] w-[min(1280px,calc(100%-40px))] items-center gap-8 max-[800px]:grid max-[800px]:grid-cols-[1fr_auto] max-[800px]:w-[calc(100%-28px)] max-[800px]:gap-3 max-[800px]:py-3">
             <a class="shrink-0 text-[#1e3a5f] no-underline" href="/">
-                <span class="block text-[1.35rem] font-bold tracking-[.11em]">MỘC BẢN</span>
+                <span class="block text-[1.35rem] font-bold tracking-[.11em]">BOOKFLOWER</span>
                 <small class="mt-0.5 block text-[10px] font-medium tracking-[.18em] text-[#64748b]">NHÀ SÁCH TRỰC TUYẾN</small>
             </a>
 

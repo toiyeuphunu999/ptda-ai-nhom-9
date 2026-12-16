@@ -142,6 +142,7 @@ CREATE TABLE IF NOT EXISTS orders (
 CREATE TABLE IF NOT EXISTS payments (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     order_id INT UNSIGNED NOT NULL UNIQUE,
+    payos_order_code BIGINT UNSIGNED NULL UNIQUE,
     method ENUM('cod', 'bank_transfer', 'momo', 'vnpay', 'zalopay') NOT NULL DEFAULT 'cod',
     status ENUM('pending', 'processing', 'paid', 'failed', 'cancelled', 'refunded') NOT NULL DEFAULT 'pending',
     amount INT UNSIGNED NOT NULL DEFAULT 0,

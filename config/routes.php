@@ -15,24 +15,28 @@ use App\Controllers\CartPageController;
 use App\Controllers\HomeController;
 use App\Controllers\PageController;
 use App\Controllers\WishlistController;
+use App\Core\Database;
 use App\Core\Router;
 use App\Core\View;
 
 /* Chỉ khai báo đường dẫn và Controller. Không viết SQL trong file này. */
 return function (Router $router, View $view): void {
-    $homeController = new HomeController($view);
-    $bookController = new BookController($view);
-    $pageController = new PageController($view);
-    $authController = new AuthPageController($view);
-    $cartController = new CartPageController($view);
-    $accountController = new AccountPageController($view);
-    $wishlistController = new WishlistController($view);
-    $adminDashboardController = new AdminDashboardController($view);
-    $adminCatalogController = new AdminCatalogController($view);
-    $adminOrderController = new AdminOrderController($view);
-    $adminCustomerController = new AdminCustomerController($view);
-    $adminVoucherController = new AdminVoucherController($view);
-    $adminSettingsController = new AdminSettingsController($view);
+    $databaseConfig = require dirname(__DIR__) . '/config/database.php';
+    $database = new Database($databaseConfig);
+
+    $homeController = new HomeController($view, $database);
+    $bookController = new BookController($view, $database);
+    $pageController = new PageController($view, $database);
+    $authController = new AuthPageController($view, $database);
+    $cartController = new CartPageController($view, $database);
+    $accountController = new AccountPageController($view, $database);
+    $wishlistController = new WishlistController($view, $database);
+    $adminDashboardController = new AdminDashboardController($view, $database);
+    $adminCatalogController = new AdminCatalogController($view, $database);
+    $adminOrderController = new AdminOrderController($view, $database);
+    $adminCustomerController = new AdminCustomerController($view, $database);
+    $adminVoucherController = new AdminVoucherController($view, $database);
+    $adminSettingsController = new AdminSettingsController($view, $database);
 
     // Cửa hàng
     $router->get('/', [$homeController, 'index']);

@@ -41,6 +41,10 @@ $previewContent = ViewHelper::richText((string)($book['preview_content'] ?? ''))
         <label for="stock">Tồn kho</label>
         <input class="block w-full min-h-10 rounded-md border border-[#cbd5e1] bg-white px-3 py-2 text-sm text-[#172033] outline-none transition placeholder:text-[#94a3b8] hover:border-[#94a3b8] focus:border-[#1e3a5f] focus:ring-4 focus:ring-[#dbeafe] disabled:cursor-not-allowed disabled:bg-[#f1f5f9]" id="stock" name="stock_quantity" type="number" min="0" value="<?= (int)($book['stock_quantity'] ?? 0) ?>">
 
+        <label for="cover">Ảnh bìa sách</label>
+        <input class="block w-full min-h-10 rounded-md border border-[#cbd5e1] bg-white px-3 py-2 text-sm text-[#172033] outline-none transition placeholder:text-[#94a3b8] hover:border-[#94a3b8] focus:border-[#1e3a5f] focus:ring-4 focus:ring-[#dbeafe] disabled:cursor-not-allowed disabled:bg-[#f1f5f9]" id="cover" name="cover" type="text" maxlength="500" value="<?= ViewHelper::escape($book['cover'] ?? '') ?>" placeholder="/assets/images/books/ten-sach.jpg hoặc URL ảnh">
+        <p class="text-xs font-normal text-slate-500">Dùng đường dẫn ảnh local trong <code>public/assets/images/books</code> hoặc URL ảnh thật. Không dùng ảnh placeholder.</p>
+
         <label for="description">Mô tả ngắn</label>
         <textarea class="min-h-48 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-700 focus:ring-4 focus:ring-blue-100" id="description" name="description" data-jodit-editor data-jodit-placeholder="Mô tả ngắn của sách..."><?= ViewHelper::escape($description) ?></textarea>
 

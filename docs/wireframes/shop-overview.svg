@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
-  <title id="title">Wireframe trang cửa hàng Mộc Bản</title>
+  <title id="title">Wireframe trang cửa hàng BookFlower</title>
   <desc id="desc">Bố cục header, hero, danh mục và lưới sách.</desc>
   <rect width="1200" height="760" fill="#f8f6f0"/>
   <g stroke="#63706a" stroke-width="2" fill="none">
@@ -26,7 +26,7 @@
     <rect x="925" y="485" width="200" height="140"/>
   </g>
   <g font-family="Arial, sans-serif" fill="#24312d">
-    <text x="70" y="70" font-size="20" font-weight="700">MỘC BẢN</text>
+    <text x="70" y="70" font-size="20" font-weight="700">BOOKFLOWER</text>
     <text x="80" y="155" font-size="15">TRANG CHỦ / BỘ SƯU TẬP</text>
     <text x="100" y="210" font-size="28" font-weight="700">Góc đọc sách</text>
     <text x="100" y="240" font-size="16">Danh mục → Chi tiết → Giỏ hàng → Checkout</text>

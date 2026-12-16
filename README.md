@@ -1,4 +1,4 @@
-# Nhà sách Mộc Bản — WEB212
+# Nhà sách BookFlower — WEB212
 
 Website bán sách trực tuyến bằng PHP 8.x, MySQL và Apache. Project dùng MVC tự xây dựng, front controller tại `public/index.php`, PDO prepared statements và Tailwind CSS được build ở thời điểm phát triển.
 
@@ -24,7 +24,7 @@ PayOS, Google OAuth và SMTP là các tích hợp có code trong project nhưng 
 
 1. Tạo database `bookstore_web212`.
 2. Chạy `database/schema.sql`.
-3. Với database nâng cấp, chạy các migration trong `database/migrations/` theo thứ tự số từ `002` đến `017`.
+3. Với database nâng cấp, chạy các migration trong `database/migrations/` theo thứ tự số từ `002` đến `020`.
 4. Chạy `database/seed.sql` trên database local mới nếu cần dữ liệu mẫu.
 5. Sao chép `.env.example` thành `.env` và điền thông tin database, `APP_KEY` cùng các tích hợp cần dùng.
 6. Trỏ Apache DocumentRoot vào thư mục `public/`, hoặc chạy:

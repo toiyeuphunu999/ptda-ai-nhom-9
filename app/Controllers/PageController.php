@@ -10,8 +10,30 @@ final class PageController extends Controller
 {
     public function show(string $page): void
     {
-        $title = ucfirst($page);
-        $this->view->render('shop/' . $page, array('title' => $title));
+        $pageTitles = [
+            'about' => 'Về chúng tôi',
+            'contact' => 'Liên hệ',
+            'faq' => 'Câu hỏi thường gặp',
+            'terms' => 'Điều khoản sử dụng',
+            'privacy' => 'Chính sách bảo mật',
+            'shipping' => 'Chính sách giao hàng',
+            'returns' => 'Chính sách đổi trả',
+            'guide' => 'Hướng dẫn mua hàng',
+        ];
+
+        if (!isset($pageTitles[$page])) {
+            http_response_code(404);
+            $this->view->render('errors/error', [
+                'title' => 'Không tìm thấy trang',
+                'errorCode' => '404',
+                'errorTitle' => 'Không tìm thấy trang',
+                'errorMessage' => 'Trang thông tin bạn truy cập không tồn tại.',
+                'errorLabel' => 'Hãy quay về trang chủ để tiếp tục.',
+            ]);
+            return;
+        }
+
+        $this->view->render('shop/' . $page, ['title' => $pageTitles[$page]]);
     }
     public function about(): void
     {

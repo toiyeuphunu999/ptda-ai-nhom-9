@@ -2,8 +2,8 @@
 
 use App\Helpers\ViewHelper;
 
-$pageTitle = $pageTitle ?? $title ?? 'Tài khoản | Mộc Bản';
-$pageDescription = $pageDescription ?? 'Đăng nhập hoặc tạo tài khoản Mộc Bản để quản lý đơn hàng và nhận ưu đãi riêng.';
+$pageTitle = $pageTitle ?? $title ?? 'Tài khoản | BookFlower';
+$pageDescription = $pageDescription ?? 'Đăng nhập hoặc tạo tài khoản BookFlower để quản lý đơn hàng và nhận ưu đãi riêng.';
 $canonicalPath = $canonicalPath ?? (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 $isRegister = ($title ?? '') === 'Đăng ký';
 ?>
@@ -15,7 +15,6 @@ $isRegister = ($title ?? '') === 'Đăng ký';
     <title><?= ViewHelper::escape((string)$pageTitle) ?></title>
     <meta name="description" content="<?= ViewHelper::escape((string)$pageDescription) ?>">
     <link rel="canonical" href="<?= ViewHelper::escape($canonicalPath) ?>">
-    <link rel="icon" href="/assets/images/book-placeholder.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,10 +27,10 @@ $isRegister = ($title ?? '') === 'Đăng ký';
             <div class="absolute -right-32 -top-28 size-80 rounded-full bg-[#c2410c]/20 blur-3xl" aria-hidden="true"></div>
             <div class="absolute -bottom-40 -left-24 size-96 rounded-full bg-[#315783]/45 blur-3xl" aria-hidden="true"></div>
             <div class="relative z-10">
-                <a class="inline-flex items-center gap-3 no-underline" href="/" aria-label="Mộc Bản - về trang chủ">
+                <a class="inline-flex items-center gap-3 no-underline" href="/" aria-label="BookFlower - về trang chủ">
                     <span class="grid size-11 place-items-center rounded-2xl bg-[#c2410c] text-xl font-extrabold text-white shadow-[0_12px_30px_-12px_rgba(194,65,12,.8)]">M</span>
                     <span>
-                        <span class="block text-2xl font-extrabold tracking-[.16em] text-white">MỘC BẢN</span>
+                        <span class="block text-2xl font-extrabold tracking-[.16em] text-white">BOOKFLOWER</span>
                         <span class="mt-1 block text-[10px] font-semibold uppercase tracking-[.28em] text-[#b8c6d9]">Nhà sách trực tuyến</span>
                     </span>
                 </a>
@@ -44,15 +43,15 @@ $isRegister = ($title ?? '') === 'Đăng ký';
             <div class="relative z-10 grid gap-4 text-sm text-[#c8d4e2]">
                 <div class="flex items-center gap-3"><span class="grid size-9 place-items-center rounded-xl bg-white/10 text-[#fb923c]"><span class="material-symbols-outlined text-[20px] leading-none" aria-hidden="true">check</span></span><span>Quản lý đơn hàng gọn gàng</span></div>
                 <div class="flex items-center gap-3"><span class="grid size-9 place-items-center rounded-xl bg-white/10 text-[#fb923c]"><span class="material-symbols-outlined text-[20px] leading-none" aria-hidden="true">check</span></span><span>Ưu đãi và điểm thành viên riêng</span></div>
-                <p class="pt-5 text-xs text-[#91a3b9]">© <?= date('Y') ?> Mộc Bản. Đọc để lớn lên.</p>
+                <p class="pt-5 text-xs text-[#91a3b9]">© <?= date('Y') ?> BookFlower. Đọc để lớn lên.</p>
             </div>
         </aside>
 
         <section class="flex min-h-screen min-w-0 flex-col">
             <header class="flex items-center justify-between px-5 py-5 sm:px-8 sm:py-7 lg:px-12 xl:px-16">
-                <a class="inline-flex items-center gap-2.5 no-underline lg:hidden" href="/" aria-label="Mộc Bản - về trang chủ">
+                <a class="inline-flex items-center gap-2.5 no-underline lg:hidden" href="/" aria-label="BookFlower - về trang chủ">
                     <span class="grid size-9 place-items-center rounded-xl bg-[#152238] text-base font-extrabold text-white">M</span>
-                    <span class="text-base font-extrabold tracking-[.15em] text-[#152238]">MỘC BẢN</span>
+                    <span class="text-base font-extrabold tracking-[.15em] text-[#152238]">BOOKFLOWER</span>
                 </a>
                 <div class="ml-auto flex items-center gap-4 text-sm text-[#64748b]">
                     <span class="hidden sm:inline"><?= $isRegister ? 'Đã có tài khoản?' : 'Chưa có tài khoản?' ?></span>

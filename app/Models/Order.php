@@ -140,6 +140,64 @@ final class Order
         ]);
     }
 
+    public function ensurePayOSOrderCode(int $orderId): int
+    {
+        $databaseConnection = $this->database->connection();
+        $existingStatement = $databaseConnection->prepare(
+            'SELECT payos_order_code FROM payments WHERE order_id = :order_id AND method = \'bank_transfer\' LIMIT 1'
+        );
+        $existingStatement->execute(['order_id' => $orderId]);
+        $existingCode = $existingStatement->fetchColumn();
+        if ($existingCode !== false && $existingCode !== null && (int)$existingCode > 0) {
+            return (int)$existingCode;
+        }
+
+        $findPayment = $databaseConnection->prepare(
+            'SELECT id FROM payments WHERE order_id = :order_id AND method = \'bank_transfer\' LIMIT 1'
+        );
+        $findPayment->execute(['order_id' => $orderId]);
+        $paymentId = $findPayment->fetchColumn();
+        if ($paymentId === false) {
+            throw new RuntimeException('Không tìm thấy thanh toán PayOS của đơn hàng.');
+        }
+
+        $checkCode = $databaseConnection->prepare(
+            'SELECT COUNT(*) FROM payments WHERE payos_order_code = :payos_order_code'
+        );
+        $updateCode = $databaseConnection->prepare(
+            'UPDATE payments SET payos_order_code = :payos_order_code WHERE id = :id'
+        );
+        for ($attempt = 0; $attempt < 10; $attempt++) {
+            // Giữ mã trong phạm vi 9 chữ số, phù hợp kiểu integer của PayOS.
+            $payOSOrderCode = ((time() % 1000000) * 1000) + random_int(0, 999);
+            $checkCode->execute(['payos_order_code' => $payOSOrderCode]);
+            if ((int)$checkCode->fetchColumn() !== 0) {
+                continue;
+            }
+            try {
+                $updateCode->execute(['payos_order_code' => $payOSOrderCode, 'id' => (int)$paymentId]);
+                return $payOSOrderCode;
+            } catch (\Throwable $exception) {
+                if ($attempt === 9) {
+                    throw $exception;
+                }
+            }
+        }
+
+        throw new RuntimeException('Không thể tạo mã đơn PayOS duy nhất.');
+    }
+
+    public function findByPayOSOrderCode(int $payOSOrderCode): ?array
+    {
+        $statement = $this->database->connection()->prepare(
+            'SELECT orders.* FROM orders INNER JOIN payments ON payments.order_id = orders.id '
+            . 'WHERE payments.payos_order_code = :payos_order_code LIMIT 1'
+        );
+        $statement->execute(['payos_order_code' => $payOSOrderCode]);
+        $order = $statement->fetch();
+        return $order ?: null;
+    }
+
     public function markPayOSWebhook(int $orderId, int $amount, string $status, array $payload): void
     {
         $mappedStatus = 'failed';

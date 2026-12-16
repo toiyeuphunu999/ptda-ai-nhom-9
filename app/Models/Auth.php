@@ -177,13 +177,13 @@ final class Auth
     private function sendVerificationEmail(string $email, string $name, string $token): bool
     {
         $link = $this->baseUrl() . '/verify-email?token=' . rawurlencode($token);
-        return (new SmtpMailer((new SystemSetting($this->database))->mailConfig()))->send($email, 'Xác thực email - Nhà sách Mộc Bản', "Xin chào {$name},\n\nHãy mở liên kết sau để xác thực tài khoản:\n{$link}\n\nLiên kết có hiệu lực trong 24 giờ.", EmailTemplate::verification($name, $link));
+        return (new SmtpMailer((new SystemSetting($this->database))->mailConfig()))->send($email, 'Xác thực email - Nhà sách BookFlower', "Xin chào {$name},\n\nHãy mở liên kết sau để xác thực tài khoản:\n{$link}\n\nLiên kết có hiệu lực trong 24 giờ.", EmailTemplate::verification($name, $link));
     }
 
     private function sendPasswordResetEmail(string $email, string $name, string $token): bool
     {
         $link = $this->baseUrl() . '/reset-password?token=' . rawurlencode($token);
-        return (new SmtpMailer((new SystemSetting($this->database))->mailConfig()))->send($email, 'Đặt lại mật khẩu - Nhà sách Mộc Bản', "Xin chào {$name},\n\nHãy mở liên kết sau để đặt lại mật khẩu:\n{$link}\n\nLiên kết có hiệu lực trong 60 phút và chỉ sử dụng được một lần.", EmailTemplate::passwordReset($name, $link));
+        return (new SmtpMailer((new SystemSetting($this->database))->mailConfig()))->send($email, 'Đặt lại mật khẩu - Nhà sách BookFlower', "Xin chào {$name},\n\nHãy mở liên kết sau để đặt lại mật khẩu:\n{$link}\n\nLiên kết có hiệu lực trong 60 phút và chỉ sử dụng được một lần.", EmailTemplate::passwordReset($name, $link));
     }
 
     private function baseUrl(): string

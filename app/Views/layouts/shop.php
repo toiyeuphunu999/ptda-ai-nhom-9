@@ -1,8 +1,8 @@
 <?php
 use App\Helpers\ViewHelper;
 
-$pageTitle = $pageTitle ?? $title ?? 'Nhà sách Mộc Bản';
-$pageDescription = $pageDescription ?? 'Nhà sách Mộc Bản - tìm và đặt sách trực tuyến.';
+$pageTitle = $pageTitle ?? $title ?? 'Nhà sách BookFlower';
+$pageDescription = $pageDescription ?? 'Nhà sách BookFlower - tìm và đặt sách trực tuyến.';
 $canonicalPath = $canonicalPath ?? (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 ?>
 <!doctype html>
@@ -13,7 +13,6 @@ $canonicalPath = $canonicalPath ?? (parse_url($_SERVER['REQUEST_URI'] ?? '/', PH
     <title><?= ViewHelper::escape($pageTitle) ?></title>
     <meta name="description" content="<?= ViewHelper::escape($pageDescription) ?>">
     <link rel="canonical" href="<?= ViewHelper::escape($canonicalPath) ?>">
-    <link rel="icon" href="/assets/images/book-placeholder.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= ViewHelper::escape($pageTitle) ?>">
     <meta property="og:description" content="<?= ViewHelper::escape($pageDescription) ?>">
