@@ -68,5 +68,11 @@ $RECYCLE.BIN/
 *.log
 ~$*
 
+# Local archive/backup files
+/www.zip
+*.zip
+*.rar
+*.7z
+
 # Keep generated production CSS tracked because it is deployed by Apache.
 # public/assets/css/tailwind.generated.css
