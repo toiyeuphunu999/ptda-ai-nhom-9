@@ -1,7 +1,7 @@
 <?php use App\Core\Csrf; use App\Helpers\ViewHelper; ?>
 <article class="book-card group flex min-w-0 h-full flex-col overflow-hidden rounded-2xl border border-[#e7eaf0] bg-white p-3 shadow-[0_10px_28px_-28px_rgba(15,23,42,.75)] transition duration-300 hover:border-[#cbd5e1] hover:shadow-[0_18px_34px_-24px_rgba(30,58,95,.45)] max-[560px]:p-2.5">
     <a class="block overflow-hidden rounded-xl bg-[#eef4ff]" href="/books/<?= ViewHelper::escape($book['slug']) ?>">
-        <div class="aspect-[2/3]"><img class="block size-full object-cover" src="/assets/images/book-placeholder.svg" alt="Bìa sách <?= ViewHelper::escape($book['title']) ?>" loading="lazy"></div>
+        <div class="aspect-[2/3]"><img class="block size-full object-cover" src="<?= ViewHelper::escape(ViewHelper::bookImage($book)) ?>" alt="Bìa sách <?= ViewHelper::escape($book['title']) ?>" loading="lazy"></div>
     </a>
     <div class="flex flex-1 flex-col pt-3">
         <h3 class="line-clamp-2 min-h-[2.9em] text-sm font-semibold leading-5 text-[#172033]"><a class="no-underline transition-colors hover:text-[#c2410c]" title="<?= ViewHelper::escape($book['title']) ?>" href="/books/<?= ViewHelper::escape($book['slug']) ?>"><?= ViewHelper::escape($book['title']) ?></a></h3>

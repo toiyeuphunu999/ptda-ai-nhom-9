@@ -131,4 +131,19 @@ final class ViewHelper
 
         return $role;
     }
+
+    public static function bookImage(array $book): string
+    {
+        $cover = trim((string)($book['cover'] ?? ''));
+        if ($cover !== '') {
+            if (preg_match('#^(?:https?:)?//#i', $cover)) {
+                return $cover;
+            }
+
+            return '/' . ltrim($cover, '/');
+        }
+
+        $slug = trim((string)($book['slug'] ?? ''));
+        return '/assets/images/books/' . rawurlencode($slug) . '.jpg';
+    }
 }

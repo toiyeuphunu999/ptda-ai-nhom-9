@@ -13,7 +13,6 @@ $canonicalPath = $canonicalPath ?? (parse_url($_SERVER['REQUEST_URI'] ?? '/', PH
     <title><?= ViewHelper::escape($pageTitle) ?></title>
     <meta name="description" content="<?= ViewHelper::escape($pageDescription) ?>">
     <link rel="canonical" href="<?= ViewHelper::escape($canonicalPath) ?>">
-    <link rel="icon" href="/assets/images/book-placeholder.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:title" content="<?= ViewHelper::escape($pageTitle) ?>">
     <meta property="og:description" content="<?= ViewHelper::escape($pageDescription) ?>">

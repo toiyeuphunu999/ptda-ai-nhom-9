@@ -12,25 +12,36 @@ header('X-Frame-Options: SAMEORIGIN');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
 
-function loadProjectClass(string $class): void
+function loadProjectClass(string $className): void
 {
     $prefix = 'App\\';
 
-    if (strncmp($class, $prefix, strlen($prefix)) !== 0) {
+    if (strncmp($className, $prefix, strlen($prefix)) !== 0) {
         return;
     }
 
-    $className = basename(str_replace('\\', '/', $class));
+    $classWithoutPrefix = substr($className, strlen($prefix));
+    $classParts = explode('\\', $classWithoutPrefix);
+    $shortClassName = end($classParts);
 
-    $folders = array(
-        'Controllers',
-        'Models',
-        'Views',
-    );
+    $foldersByNamespace = [
+        'Controllers' => ['Controllers'],
+        'Models' => ['Models'],
+        // Các lớp dùng chung hiện đang nằm ở các thư mục cũ khác nhau.
+        // Giữ danh sách rõ ràng để không làm hỏng cấu trúc hiện tại.
+        'Core' => ['Controllers', 'Models', 'Views'],
+        'Helpers' => ['Models', 'Views'],
+        'Services' => ['Models'],
+    ];
+
+    $namespace = $classParts[0] ?? '';
+    $folders = $foldersByNamespace[$namespace] ?? [];
+    if ($folders === []) {
+        return;
+    }
 
     foreach ($folders as $folder) {
-        $file = dirname(__DIR__) . '/app/' . $folder . '/' . $className . '.php';
-
+        $file = dirname(__DIR__) . '/app/' . $folder . '/' . $shortClassName . '.php';
         if (is_file($file)) {
             require $file;
             return;

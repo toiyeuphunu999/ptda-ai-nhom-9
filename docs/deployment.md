@@ -6,7 +6,7 @@
 2. Trỏ Apache DocumentRoot vào thư mục `public/`.
 3. Bật Apache và MySQL trong Laragon.
 4. Tạo database `bookstore_web212`.
-5. Chạy `database/schema.sql`, sau đó chạy migration `002` đến `019` nếu database là bản nâng cấp.
+5. Chạy `database/schema.sql`, sau đó chạy migration `002` đến `020` nếu database là bản nâng cấp.
 6. Chạy `database/seed.sql` chỉ trên database local mới nếu cần dữ liệu mẫu.
 7. Sao chép `.env.example` thành `.env`, tạo `APP_KEY` đủ dài và điền database credentials.
 8. Mở domain Laragon hoặc `http://localhost/`.

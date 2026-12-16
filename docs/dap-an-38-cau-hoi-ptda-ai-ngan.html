@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đáp án ngắn gọn 38 câu hỏi PTDA AI - BookFlower</title>
+<style>
+@page { size: A4; margin: 1.35cm 1.55cm; }
+body { font-family: Arial, sans-serif; color:#172033; font-size:10.2pt; line-height:1.32; }
+h1 { color:#123b69; font-size:20pt; margin:0 0 3pt; }
+h2 { color:#123b69; font-size:13pt; border-bottom:1px solid #b9c9dc; padding-bottom:3pt; margin:12pt 0 6pt; }
+.sub { color:#64748b; margin:0 0 9pt; }
+.note { background:#eef5fb; border-left:4px solid #23639a; padding:6pt 8pt; margin:5pt 0 9pt; }
+.q { color:#123b69; font-weight:bold; margin:6pt 0 1pt; }
+.a { margin:0 0 4pt 10pt; }
+code { font-family:Consolas,monospace; font-size:8.8pt; color:#263d58; }
+ul { margin:3pt 0 5pt 18pt; }
+li { margin:1pt 0; }
+.footer { border-top:1px solid #d9e1ea; color:#64748b; font-size:8pt; margin-top:10pt; padding-top:4pt; }
+</style>
+</head>
+<body>
+<h1>ĐÁP ÁN NGẮN GỌN 38 CÂU PTDA AI</h1>
+<p class="sub">Project: Nhà sách BookFlower — PHP MVC / MySQL / PDO</p>
+<div class="note"><b>Cách học:</b> Nhớ phần trả lời trước; khi thầy hỏi sâu thì mở đúng file được ghi. Các câu có “Cần điền” phải thay bằng thông tin thật của nhóm.</div>
+
+<h2>I. Nghiệp vụ và phân chia công việc</h2>
+<p class="q">1. Đề tài giải quyết vấn đề gì?</p><p class="a">BookFlower bán sách online: khách tìm sách, đặt hàng và theo dõi đơn; admin quản lý cửa hàng. Điểm nổi bật: tìm kiếm, wishlist, voucher, điểm thành viên và COD/PayOS.</p>
+<p class="q">2. Hệ thống có những actor nào?</p><p class="a">Guest chỉ xem sách; Customer mua hàng, quản lý tài khoản và đánh giá; Admin quản lý sách, đơn, khách hàng, voucher, báo cáo và cài đặt. Quyền admin kiểm tra tại <code>AdminController::authorize()</code>.</p>
+<p class="q">3. Luồng đặt hàng chính?</p><p class="a">Xem sách → đăng nhập → thêm giỏ → checkout → chọn COD/PayOS → tạo đơn, trừ kho trong transaction → admin giao hàng → khách xác nhận → <code>completed</code>.</p>
+<p class="q">4. Trạng thái đơn hàng và chuyển ngược?</p><p class="a">Có pending, confirmed, shipping, delivered, completed và trạng thái hủy/đổi trả. Chỉ chuyển theo bước hợp lệ trong <code>Order::canChangeStatus()</code>, không chuyển tùy ý ngược trạng thái.</p>
+<p class="q">5. Khách hủy đơn thì hệ thống làm gì?</p><p class="a">Pending hủy ngay; confirmed tạo yêu cầu để admin duyệt. Khi hủy, hệ thống ghi lịch sử, trả tồn kho, hủy thanh toán chưa trả và cập nhật voucher/hạng khách hàng. Code: <code>Order::cancelByCustomer()</code>.</p>
+<p class="q">6. Doanh thu tính thế nào?</p><p class="a">Trong <code>app/Models/Order.php</code>, doanh thu dùng <code>SUM(total)</code> với <code>status = 'completed'</code>; đơn hủy không tính.</p>
+<p class="q">7. Em phụ trách chức năng nào?</p><p class="a"><b>Cần điền:</b> “Em phụ trách [chức năng], file chính [file], commit [mã commit].”</p>
+<p class="q">8. Nhóm chia việc thế nào?</p><p class="a">Chia theo chức năng và MVC: Controller xử lý request, Model xử lý dữ liệu, View hiển thị. Bảng mẫu ở <code>docs/team-roles.md</code>; công cụ theo dõi phải nói đúng thực tế.</p>
+<p class="q">9. Phần việc của bạn cùng nhóm?</p><p class="a"><b>Cần điền tên/chức năng thật.</b> Em cần giải thích được route → controller → model → view.</p>
+<p class="q">10. Khó khăn/xung đột?</p><p class="a"><b>Cần ví dụ thật:</b> nêu vấn đề, cách xử lý, kết quả. Conflict: pull code → sửa conflict → test → commit lại.</p>
+<p class="q">11. Tỷ lệ đóng góp?</p><p class="a"><b>Cần điền số liệu thật</b> dựa trên phân công và <code>git log --author="Tên"</code>/GitHub Contributors.</p>
+
+<h2>II. GitHub</h2>
+<p class="q">12. Link repo và quyền repo?</p><p class="a">Remote: <code>https://github.com/toiyeuphunu999/ptda-ai-nhom-9.git</code>; branch hiện tại <code>dev/khang</code>. Public/private, owner và collaborator phải xác nhận trực tiếp trên GitHub.</p>
+<p class="q">13. Em có bao nhiêu commit?</p><p class="a"><b>Cần điền theo tài khoản Git.</b> Dùng <code>git log --author="Tên hoặc email"</code>, chọn một commit và giải thích file/chức năng đã sửa.</p>
+<p class="q">14. Vì sao ít người push hoặc commit quá lớn?</p><p class="a">Trả lời trung thực. Quy trình tốt: mỗi người branch riêng, commit nhỏ, push thường xuyên và review trước khi merge.</p>
+<p class="q">15. Commit, push, pull, clone?</p><p class="a"><code>clone</code> tải repo; <code>pull</code> lấy code mới; <code>commit</code> lưu thay đổi local; <code>push</code> đưa commit lên remote. Cùng sửa một đoạn sẽ conflict, cần sửa rồi commit lại.</p>
+<p class="q">16. Quy trình branch/PR?</p><p class="a">Tạo branch → code → commit → push → Pull Request → review/test → merge main. Project có <code>main</code>, <code>dev/dat</code>, <code>dev/khang</code>.</p>
+<p class="q">17. .gitignore và bảo mật?</p><p class="a"><code>.gitignore</code> loại trừ <code>.env</code>, key, log, cache. Không commit mật khẩu/API key; chỉ dùng <code>.env.example</code>.</p>
+
+<h2>III. Kiến trúc, code và database</h2>
+<p class="q">18. Project dùng mô hình gì?</p><p class="a">MVC: Model ở <code>app/Models</code>, View ở <code>app/Views</code>, Controller ở <code>app/Controllers</code>; route ở <code>config/routes.php</code>.</p>
+<p class="q">19. Request đi qua file nào?</p><p class="a"><code>public/index.php</code> → <code>config/routes.php</code> → Router → Controller → Model → View.</p>
+<p class="q">20. Kết nối database ở đâu?</p><p class="a">Cấu hình ở <code>config/database.php</code>, kết nối PDO ở <code>app/Models/Database.php</code>. PDO prepared statement giúp chống SQL Injection.</p>
+<p class="q">21. Quan hệ bảng chính?</p><p class="a"><code>users 1-n orders</code>; <code>orders 1-n order_items</code>; <code>categories 1-n books</code>; <code>orders 1-1 payments</code>. Wishlist/review liên kết user với book. Xem <code>database/schema.sql</code>.</p>
+<p class="q">22. Đăng nhập và mật khẩu?</p><p class="a">Đăng nhập ở <code>AuthPageController</code>, xác thực ở <code>Auth</code>. Mật khẩu dùng <code>password_hash()</code> và <code>password_verify()</code>, không lưu dạng thô.</p>
+<p class="q">23. Session dùng làm gì?</p><p class="a">Session lưu user, giỏ hàng, CSRF, flash và OAuth state. Logout kiểm tra CSRF, đổi session ID và xóa <code>$_SESSION</code>.</p>
+<p class="q">24. Khách vào URL admin?</p><p class="a"><code>AdminController::authorize()</code> kiểm tra <code>role = admin</code>; sai thì trả HTTP 403 và dừng.</p>
+<p class="q">25. Chống SQL Injection?</p><p class="a">Dùng <code>prepare()</code> và <code>execute([...])</code>; dữ liệu truyền qua parameter, không nối trực tiếp SQL. Ví dụ <code>Book::search()</code>.</p>
+<p class="q">26. Validate ở đâu?</p><p class="a">Validate chính ở server: email, mật khẩu, giá, tồn kho, rating và dữ liệu bắt buộc. Client-side chỉ hỗ trợ.</p>
+<p class="q">27. Upload ảnh ở đâu?</p><p class="a">Ảnh đổi trả xử lý tại <code>CartPageController::saveReturnImage()</code>: tối đa 5MB, JPG/PNG/WEBP, lưu <code>storage/returns</code>. Ảnh bìa lưu <code>public/assets/images/books</code>.</p>
+<p class="q">28. Tìm kiếm/lọc/phân trang?</p><p class="a">Route <code>/search</code> gọi <code>Book::search()</code>; SQL dùng <code>LIKE</code> title/author và lọc published. Phân trang LIMIT/OFFSET hoàn chỉnh hiện chưa có.</p>
+<p class="q">29. Sửa nhanh chức năng ở file nào?</p><p class="a">Giao diện: <code>app/Views</code>; route: <code>config/routes.php</code>; nghiệp vụ: Controller/Model. Tìm kiếm sửa tại <code>app/Models/Book.php</code>.</p>
+
+<h2>IV. Triển khai và giao diện</h2>
+<p class="q">30. Website chạy ở đâu?</p><p class="a">Hiện hướng dẫn chạy local bằng Laragon: Apache trỏ <code>public</code>, MySQL dùng <code>bookstore_web212</code>. Domain production chưa xác nhận.</p>
+<p class="q">31. Domain không vào được thì kiểm tra gì?</p><p class="a">Kiểm tra DNS/Apache, DocumentRoot, <code>mod_rewrite</code>, PHP extension, <code>.env</code>, database/migration và log.</p>
+<p class="q">32. Figma có khớp web không?</p><p class="a"><b>Cần đối chiếu Figma thật.</b> Nêu phần giữ nguyên và phần đổi do responsive, dữ liệu hoặc khả năng triển khai.</p>
+<p class="q">33. Responsive và CSS gì?</p><p class="a">Dùng Tailwind CSS: nguồn <code>resources/css/input.css</code>, file build <code>public/assets/css/tailwind.generated.css</code>. Browser-test mobile chưa xác nhận.</p>
+
+<h2>V. AI và kiểm thử</h2>
+<p class="q">34. Nhóm dùng AI vào việc gì?</p><p class="a"><b>Cần trả lời đúng thực tế.</b> AI có thể hỗ trợ gợi ý/giải thích; nhóm phải tự kiểm tra, tích hợp và hiểu code.</p>
+<p class="q">35. Giải thích một hàm?</p><p class="a">Ví dụ <code>authorize()</code>: mở session → lấy user → kiểm tra admin → sai thì 403 → render lỗi → dừng request.</p>
+<p class="q">36. Vì sao giữ code không giải thích được?</p><p class="a">Chỉ giữ code dùng và hiểu. Với PayOS/SMTP/Google OAuth phải nói được mục đích, file và dữ liệu vào/ra; code thừa nên xóa.</p>
+<p class="q">37. AI gợi ý sai thì xử lý?</p><p class="a">Đối chiếu schema/nghiệp vụ, chạy lint và test đúng/sai. Ví dụ không hoàn tất PayOS khi payment chưa paid; chỉ xác nhận qua webhook.</p>
+<p class="q">38. Đã test gì, còn lỗi gì?</p><p class="a">PASS PHP lint 95/95, JavaScript syntax 5/5, <code>git diff --check</code>. HTTP route, database E2E, responsive, OAuth, SMTP và PayOS runtime chưa xác nhận.</p>
+
+<h2>5 ý cần nhớ</h2>
+<ul><li>Luồng: route → controller → model → view.</li><li>Customer không vào admin; admin kiểm tra role.</li><li>Chỉ đơn completed tính doanh thu.</li><li>Bảo mật: PDO prepared statement, CSRF, password hash.</li><li>Điền trước tên thành viên, commit, tỷ lệ, Figma và hosting thật.</li></ul>
+<p class="footer">Tài liệu rút gọn để học thuộc; khi bảo vệ cần mở đúng source và nói trung thực phần runtime đã/chưa kiểm tra.</p>
+</body>
+</html>

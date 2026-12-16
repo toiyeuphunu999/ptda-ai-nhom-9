@@ -20,15 +20,19 @@ final class Router
 
     private function add(string $method, string $pattern, callable $handler): void
     {
-        $this->routes[] = [$method, $pattern, $handler];
+        $this->routes[] = [
+            'method' => $method,
+            'pattern' => $pattern,
+            'handler' => $handler,
+        ];
     }
 
     public function dispatch(string $method, string $path): void
     {
         foreach ($this->routes as $route) {
-            $routeMethod = $route[0];
-            $pattern = $route[1];
-            $handler = $route[2];
+            $routeMethod = $route['method'];
+            $pattern = $route['pattern'];
+            $handler = $route['handler'];
 
             if ($method !== $routeMethod) {
                 continue;
@@ -38,7 +42,7 @@ final class Router
 
             if (preg_match('#^' . $regex . '$#', $path, $matches) === 1) {
                 $params = $this->getRouteParameters($matches);
-                call_user_func_array($handler, $params);
+                $handler(...$params);
                 return;
             }
         }

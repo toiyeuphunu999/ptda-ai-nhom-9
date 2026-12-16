@@ -15,7 +15,6 @@ $isRegister = ($title ?? '') === 'Đăng ký';
     <title><?= ViewHelper::escape((string)$pageTitle) ?></title>
     <meta name="description" content="<?= ViewHelper::escape((string)$pageDescription) ?>">
     <link rel="canonical" href="<?= ViewHelper::escape($canonicalPath) ?>">
-    <link rel="icon" href="/assets/images/book-placeholder.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">

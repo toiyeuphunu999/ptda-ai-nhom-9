@@ -20,14 +20,15 @@ final class View
         $contentView = $this->viewPath . '/' . $view . '.php';
         $layoutFile = $this->getLayoutFile($layout);
 
+        if (!is_file($contentView) || !is_file($layoutFile)) {
+            throw new \RuntimeException('Không tìm thấy file giao diện.');
+        }
+
         extract($data, EXTR_SKIP);
         Session::start();
         $currentUser = Session::get('user');
-        $cart = (array)Session::get('cart', array());
-        $cartCount = 0;
-        foreach ($cart as $quantity) {
-            $cartCount += (int)$quantity;
-        }
+        $cart = (array)Session::get('cart', []);
+        $cartCount = array_sum(array_map('intval', $cart));
         $successMessage = Session::pullFlash('success');
         $failureMessage = Session::pullFlash('failure');
         ob_start();
