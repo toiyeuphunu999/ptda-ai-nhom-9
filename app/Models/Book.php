@@ -163,8 +163,32 @@ final class Book
         $originalValue = $original === '' ? null : filter_var($original, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
         $categoryId = filter_var($input['category_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         $stock = filter_var($input['stock_quantity'] ?? 0, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
-        if ($price === false || $categoryId === false || $stock === false || $title === '' || mb_strlen($title) > 190 || $author === '' || mb_strlen($author) > 190 || ($original !== '' && $originalValue === false) || ($originalValue !== null && $originalValue < $price)) {
-            throw new RuntimeException('Vui lòng kiểm tra tên sách, tác giả, danh mục và giá sách.');
+        if ($title === '') {
+            throw new RuntimeException('Tên sách không được để trống.');
+        }
+        if (mb_strlen($title) > 190) {
+            throw new RuntimeException('Tên sách tối đa 190 ký tự.');
+        }
+        if ($author === '') {
+            throw new RuntimeException('Tác giả không được để trống.');
+        }
+        if (mb_strlen($author) > 190) {
+            throw new RuntimeException('Tên tác giả tối đa 190 ký tự.');
+        }
+        if ($categoryId === false) {
+            throw new RuntimeException('Vui lòng chọn danh mục sách. Kiểm tra hosting đã có dữ liệu bảng categories chưa.');
+        }
+        if ($price === false) {
+            throw new RuntimeException('Giá bán phải là số nguyên lớn hơn hoặc bằng 0.');
+        }
+        if ($stock === false) {
+            throw new RuntimeException('Tồn kho phải là số nguyên lớn hơn hoặc bằng 0.');
+        }
+        if ($original !== '' && $originalValue === false) {
+            throw new RuntimeException('Giá gốc phải là số nguyên lớn hơn hoặc bằng 0.');
+        }
+        if ($originalValue !== null && $originalValue < $price) {
+            throw new RuntimeException('Giá gốc không được nhỏ hơn giá bán.');
         }
         if (mb_strlen((string)($input['publisher'] ?? '')) > 190 || mb_strlen((string)($input['cover'] ?? '')) > 500 || mb_strlen((string)($input['description'] ?? '')) > 10000 || mb_strlen((string)($input['preview_content'] ?? '')) > 50000) {
             throw new RuntimeException('Thông tin sách vượt quá độ dài cho phép.');

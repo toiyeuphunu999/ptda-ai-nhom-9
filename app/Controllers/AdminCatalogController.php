@@ -58,6 +58,7 @@ class AdminCatalogController extends AdminController
             Session::flash('success', 'Đã thêm sách thành công.');
             header('Location: /admin/books');
         } catch (Throwable $exception) {
+            error_log('Admin book create failed: ' . $exception->getMessage());
             $data = ['title' => 'Thêm sách'];
             $data['error'] = $exception->getMessage();
             $data['categories'] = $this->categoryModel()->all();
@@ -75,6 +76,7 @@ class AdminCatalogController extends AdminController
             Session::flash('success', 'Đã cập nhật sách thành công.');
             header('Location: /admin/books');
         } catch (Throwable $exception) {
+            error_log('Admin book update failed: ' . $exception->getMessage());
             $bookModel = $this->bookModel();
             $data = ['title' => 'Chỉnh sửa sách'];
             $data['error'] = $exception->getMessage();
