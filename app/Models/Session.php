@@ -15,11 +15,12 @@ final class Session
             return;
         }
 
-        ini_set('session.use_strict_mode', '1');
+        ini_set("session.use_strict_mode", "1");
         session_set_cookie_params([
-            'httponly' => true,
-            'samesite' => 'Lax',
-            'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+            "httponly" => true,
+            "samesite" => "Lax",
+            "secure" =>
+                !empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off",
         ]);
         session_start();
         self::$started = true;
@@ -51,7 +52,7 @@ final class Session
     public static function flash(string $key, mixed $value): void
     {
         self::start();
-        $_SESSION['_flash'][$key] = $value;
+        $_SESSION["_flash"][$key] = $value;
     }
 
     public static function pullFlash(string $key, mixed $default = null): mixed
@@ -59,9 +60,9 @@ final class Session
         self::start();
 
         $value = $default;
-        if (isset($_SESSION['_flash'][$key])) {
-            $value = $_SESSION['_flash'][$key];
-            unset($_SESSION['_flash'][$key]);
+        if (isset($_SESSION["_flash"][$key])) {
+            $value = $_SESSION["_flash"][$key];
+            unset($_SESSION["_flash"][$key]);
         }
 
         return $value;

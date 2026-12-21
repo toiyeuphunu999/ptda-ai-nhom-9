@@ -18,16 +18,16 @@ final class AdminSettingsController extends AdminController
         $this->authorize();
 
         try {
-            Csrf::verify($_POST['_csrf'] ?? null);
+            Csrf::verify($_POST["_csrf"] ?? null);
 
-            $currentUser = Session::get('user');
+            $currentUser = Session::get("user");
             $settingsModel = new SystemSetting($this->database());
             $settings = $settingsModel->dataFromInput($_POST);
 
-            $settingsModel->saveMany($settings, (int)$currentUser['id']);
+            $settingsModel->saveMany($settings, (int) $currentUser["id"]);
 
-            Session::flash('success', 'Đã lưu cài đặt hệ thống.');
-            header('Location: /admin/settings');
+            Session::flash("success", "Đã lưu cài đặt hệ thống.");
+            header("Location: /admin/settings");
         } catch (Throwable $exception) {
             http_response_code(422);
             $this->renderSettings($exception->getMessage());
@@ -38,6 +38,6 @@ final class AdminSettingsController extends AdminController
     {
         $settingsModel = new SystemSetting($this->database());
         $viewData = $settingsModel->adminViewData($error);
-        $this->view->render('admin/settings', $viewData, 'admin');
+        $this->view->render("admin/settings", $viewData, "admin");
     }
 }

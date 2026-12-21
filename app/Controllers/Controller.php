@@ -21,7 +21,7 @@ abstract class Controller
             return $this->databaseConnection;
         }
 
-        $configFile = dirname(__DIR__, 2) . '/config/database.php';
+        $configFile = dirname(__DIR__, 2) . "/config/database.php";
         $config = require $configFile;
 
         $this->databaseConnection = new Database($config);
