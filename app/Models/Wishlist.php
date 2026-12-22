@@ -25,9 +25,9 @@ final class Wishlist
              INNER JOIN books ON books.id = wishlists.book_id
              INNER JOIN categories ON categories.id = books.category_id
              WHERE wishlists.user_id = :user_id AND books.status = 'published'
-             ORDER BY wishlists.created_at DESC"
+             ORDER BY wishlists.created_at DESC",
         );
-        $query->execute(['user_id' => $userId]);
+        $query->execute(["user_id" => $userId]);
         return $query->fetchAll();
     }
 
@@ -35,14 +35,18 @@ final class Wishlist
     {
         $query = $this->database->connection()->prepare(
             'INSERT INTO wishlists (user_id, book_id) VALUES (:user_id, :book_id)
-             ON DUPLICATE KEY UPDATE updated_at = CURRENT_TIMESTAMP'
+             ON DUPLICATE KEY UPDATE updated_at = CURRENT_TIMESTAMP',
         );
-        $query->execute(['user_id' => $userId, 'book_id' => $bookId]);
+        $query->execute(["user_id" => $userId, "book_id" => $bookId]);
     }
 
     public function remove(int $userId, int $bookId): void
     {
-        $query = $this->database->connection()->prepare('DELETE FROM wishlists WHERE user_id = :user_id AND book_id = :book_id');
-        $query->execute(['user_id' => $userId, 'book_id' => $bookId]);
+        $query = $this->database
+            ->connection()
+            ->prepare(
+                "DELETE FROM wishlists WHERE user_id = :user_id AND book_id = :book_id",
+            );
+        $query->execute(["user_id" => $userId, "book_id" => $bookId]);
     }
 }

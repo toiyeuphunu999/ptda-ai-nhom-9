@@ -21,75 +21,89 @@ class AuthPageController extends Controller
     public function login(): void
     {
         Session::start();
-        $this->view->render('shop/login', array('title' => 'Đăng nhập'), 'auth');
+        $this->view->render("shop/login", ["title" => "Đăng nhập"], "auth");
     }
 
     public function register(): void
     {
         Session::start();
-        $this->view->render('shop/register', array('title' => 'Đăng ký'), 'auth');
+        $this->view->render("shop/register", ["title" => "Đăng ký"], "auth");
     }
 
     public function forgotPassword(): void
     {
         Session::start();
-        $this->view->render('shop/forgot_password', array('title' => 'Quên mật khẩu'), 'auth');
+        $this->view->render(
+            "shop/forgot_password",
+            ["title" => "Quên mật khẩu"],
+            "auth",
+        );
     }
 
     public function forgotPasswordSubmit(): void
     {
         Session::start();
-        $email = trim((string)($_POST['email'] ?? ''));
+        $email = trim((string) ($_POST["email"] ?? ""));
 
         try {
-            Csrf::verify($_POST['_csrf'] ?? null);
+            Csrf::verify($_POST["_csrf"] ?? null);
             $this->getAuthModel()->forgotPassword($email);
-            Session::flash('success', 'Nếu email tồn tại, hướng dẫn đặt lại mật khẩu đã được gửi.');
-            header('Location: /login');
+            Session::flash(
+                "success",
+                "Nếu email tồn tại, hướng dẫn đặt lại mật khẩu đã được gửi.",
+            );
+            header("Location: /login");
         } catch (Throwable $exception) {
-            $data = array();
-            $data['title'] = 'Quên mật khẩu';
-            $data['error'] = $exception->getMessage();
-            $data['email'] = $email;
-            $this->view->render('shop/forgot_password', $data, 'auth');
+            $data = [];
+            $data["title"] = "Quên mật khẩu";
+            $data["error"] = $exception->getMessage();
+            $data["email"] = $email;
+            $this->view->render("shop/forgot_password", $data, "auth");
         }
     }
 
     public function resetPassword(): void
     {
         Session::start();
-        $token = trim((string)($_GET['token'] ?? ''));
+        $token = trim((string) ($_GET["token"] ?? ""));
 
-        if ($token === '') {
-            Session::flash('failure', 'Link đặt lại mật khẩu không hợp lệ hoặc đã hết hạn.');
-            header('Location: /forgot-password');
+        if ($token === "") {
+            Session::flash(
+                "failure",
+                "Link đặt lại mật khẩu không hợp lệ hoặc đã hết hạn.",
+            );
+            header("Location: /forgot-password");
             return;
         }
-        $data = array(
-            'title' => 'Đặt lại mật khẩu',
-            'token' => $token,
-        );
-        $this->view->render('shop/reset_password', $data, 'auth');
+        $data = [
+            "title" => "Đặt lại mật khẩu",
+            "token" => $token,
+        ];
+        $this->view->render("shop/reset_password", $data, "auth");
     }
 
     public function resetPasswordSubmit(): void
     {
         Session::start();
-        $token = trim((string)($_POST['token'] ?? ''));
+        $token = trim((string) ($_POST["token"] ?? ""));
 
         try {
-            Csrf::verify($_POST['_csrf'] ?? null);
-            $password = (string)($_POST['password'] ?? '');
-            $confirmation = (string)($_POST['password_confirmation'] ?? '');
-            $this->getAuthModel()->resetPassword($token, $password, $confirmation);
-            Session::flash('success', 'Đặt lại mật khẩu thành công.');
-            header('Location: /login');
+            Csrf::verify($_POST["_csrf"] ?? null);
+            $password = (string) ($_POST["password"] ?? "");
+            $confirmation = (string) ($_POST["password_confirmation"] ?? "");
+            $this->getAuthModel()->resetPassword(
+                $token,
+                $password,
+                $confirmation,
+            );
+            Session::flash("success", "Đặt lại mật khẩu thành công.");
+            header("Location: /login");
         } catch (Throwable $exception) {
-            $data = array();
-            $data['title'] = 'Đặt lại mật khẩu';
-            $data['error'] = $exception->getMessage();
-            $data['token'] = $token;
-            $this->view->render('shop/reset_password', $data, 'auth');
+            $data = [];
+            $data["title"] = "Đặt lại mật khẩu";
+            $data["error"] = $exception->getMessage();
+            $data["token"] = $token;
+            $this->view->render("shop/reset_password", $data, "auth");
         }
     }
 
@@ -99,139 +113,173 @@ class AuthPageController extends Controller
 
         try {
             $state = bin2hex(random_bytes(32));
-            Session::put('google_oauth_state', $state);
+            Session::put("google_oauth_state", $state);
             $url = $this->getAuthModel()->googleAuthorizationUrl($state);
-            header('Location: ' . $url);
+            header("Location: " . $url);
         } catch (Throwable $exception) {
-            $this->view->render('shop/login', array(
-                'title' => 'Đăng nhập',
-                'error' => $exception->getMessage(),
-            ), 'auth');
+            $this->view->render(
+                "shop/login",
+                [
+                    "title" => "Đăng nhập",
+                    "error" => $exception->getMessage(),
+                ],
+                "auth",
+            );
         }
     }
 
     public function googleCallback(): void
     {
         Session::start();
-        $state = (string)($_GET['state'] ?? '');
-        $savedState = (string)Session::get('google_oauth_state', '');
-        Session::forget('google_oauth_state');
+        $state = (string) ($_GET["state"] ?? "");
+        $savedState = (string) Session::get("google_oauth_state", "");
+        Session::forget("google_oauth_state");
 
         try {
-            if (!empty($_GET['error'])) {
-                throw new \RuntimeException('Bạn đã hủy đăng nhập bằng Google.');
+            if (!empty($_GET["error"])) {
+                throw new \RuntimeException(
+                    "Bạn đã hủy đăng nhập bằng Google.",
+                );
             }
-            $code = trim((string)($_GET['code'] ?? ''));
-            $account = $this->getAuthModel()->googleAuthenticate($code, $state, $savedState);
+            $code = trim((string) ($_GET["code"] ?? ""));
+            $account = $this->getAuthModel()->googleAuthenticate(
+                $code,
+                $state,
+                $savedState,
+            );
             $this->saveLoginSession($account);
-            if ($account['role'] === 'admin') {
-                header('Location: /admin');
+            if ($account["role"] === "admin") {
+                header("Location: /admin");
             } else {
-                header('Location: /account');
+                header("Location: /account");
             }
         } catch (Throwable $exception) {
-            $this->view->render('shop/login', array(
-                'title' => 'Đăng nhập',
-                'error' => $exception->getMessage(),
-            ));
+            $this->view->render("shop/login", [
+                "title" => "Đăng nhập",
+                "error" => $exception->getMessage(),
+            ]);
         }
     }
 
     public function loginSubmit(): void
     {
         Session::start();
-        $email = trim((string)($_POST['email'] ?? ''));
+        $email = trim((string) ($_POST["email"] ?? ""));
 
         try {
-            Csrf::verify($_POST['_csrf'] ?? null);
-            $account = $this->getAuthModel()->authenticate($email, (string)($_POST['password'] ?? ''));
+            Csrf::verify($_POST["_csrf"] ?? null);
+            $account = $this->getAuthModel()->authenticate(
+                $email,
+                (string) ($_POST["password"] ?? ""),
+            );
             $this->saveLoginSession($account);
-            if ($account['role'] === 'admin') {
-                header('Location: /admin');
+            if ($account["role"] === "admin") {
+                header("Location: /admin");
             } else {
-                header('Location: /account');
+                header("Location: /account");
             }
         } catch (Throwable $exception) {
-            $this->view->render('shop/login', array(
-                'title' => 'Đăng nhập',
-                'error' => $exception->getMessage(),
-                'email' => $email,
-            ), 'auth');
+            $this->view->render(
+                "shop/login",
+                [
+                    "title" => "Đăng nhập",
+                    "error" => $exception->getMessage(),
+                    "email" => $email,
+                ],
+                "auth",
+            );
         }
     }
 
     public function registerSubmit(): void
     {
         Session::start();
-        $name = trim((string)($_POST['name'] ?? ''));
-        $email = trim((string)($_POST['email'] ?? ''));
+        $name = trim((string) ($_POST["name"] ?? ""));
+        $email = trim((string) ($_POST["email"] ?? ""));
 
         try {
-            Csrf::verify($_POST['_csrf'] ?? null);
+            Csrf::verify($_POST["_csrf"] ?? null);
             $result = $this->getAuthModel()->register(
                 $name,
                 $email,
-                (string)($_POST['password'] ?? ''),
-                trim((string)($_POST['referral_code'] ?? ''))
+                (string) ($_POST["password"] ?? ""),
+                trim((string) ($_POST["referral_code"] ?? "")),
             );
-            if ($result['emailSent']) {
-                Session::flash('success', 'Đăng ký thành công. Hãy kiểm tra email để xác thực tài khoản.');
+            if ($result["emailSent"]) {
+                Session::flash(
+                    "success",
+                    "Đăng ký thành công. Hãy kiểm tra email để xác thực tài khoản.",
+                );
             } else {
-                Session::flash('failure', 'Tài khoản đã tạo nhưng chưa gửi được email xác thực.');
+                Session::flash(
+                    "failure",
+                    "Tài khoản đã tạo nhưng chưa gửi được email xác thực.",
+                );
             }
-            header('Location: /login');
+            header("Location: /login");
         } catch (Throwable $exception) {
-            $data = array();
-            $data['title'] = 'Đăng ký';
-            $data['error'] = $exception->getMessage();
-            $data['name'] = $name;
-            $data['email'] = $email;
-            $this->view->render('shop/register', $data, 'auth');
+            $data = [];
+            $data["title"] = "Đăng ký";
+            $data["error"] = $exception->getMessage();
+            $data["name"] = $name;
+            $data["email"] = $email;
+            $this->view->render("shop/register", $data, "auth");
         }
     }
 
     public function verifyEmail(): void
     {
         Session::start();
-        $verified = $this->getAuthModel()->verifyEmail((string)($_GET['token'] ?? ''));
+        $verified = $this->getAuthModel()->verifyEmail(
+            (string) ($_GET["token"] ?? ""),
+        );
         if ($verified) {
-            Session::flash('success', 'Email đã được xác thực. Bạn có thể đăng nhập.');
+            Session::flash(
+                "success",
+                "Email đã được xác thực. Bạn có thể đăng nhập.",
+            );
         } else {
-            Session::flash('failure', 'Link xác thực không hợp lệ hoặc đã hết hạn.');
+            Session::flash(
+                "failure",
+                "Link xác thực không hợp lệ hoặc đã hết hạn.",
+            );
         }
-        header('Location: /login');
+        header("Location: /login");
     }
 
     public function resendVerification(): void
     {
         Session::start();
         try {
-            Csrf::verify($_POST['_csrf'] ?? null);
-            $email = (string)($_POST['verification_email'] ?? '');
+            Csrf::verify($_POST["_csrf"] ?? null);
+            $email = (string) ($_POST["verification_email"] ?? "");
             $this->getAuthModel()->resendVerification($email);
-            Session::flash('success', 'Nếu email tồn tại và chưa xác thực, link mới đã được gửi.');
+            Session::flash(
+                "success",
+                "Nếu email tồn tại và chưa xác thực, link mới đã được gửi.",
+            );
         } catch (Throwable $exception) {
-            Session::flash('failure', $exception->getMessage());
+            Session::flash("failure", $exception->getMessage());
         }
-        header('Location: /login');
+        header("Location: /login");
     }
 
     public function logout(): void
     {
         Session::start();
-        Csrf::verify($_POST['_csrf'] ?? null);
+        Csrf::verify($_POST["_csrf"] ?? null);
         Session::regenerate();
-        $_SESSION = array();
-        header('Location: /');
+        $_SESSION = [];
+        header("Location: /");
     }
 
     private function saveLoginSession(array $account): void
     {
         Session::regenerate();
-        $user = array();
-        $user['id'] = (int)$account['id'];
-        $user['name'] = $account['name'];
-        $user['role'] = $account['role'];
-        Session::put('user', $user);
+        $user = [];
+        $user["id"] = (int) $account["id"];
+        $user["name"] = $account["name"];
+        $user["role"] = $account["role"];
+        Session::put("user", $user);
     }
 }

@@ -16,23 +16,23 @@ final class AdminDashboardController extends AdminController
         $this->authorize();
         $database = $this->database();
         $orderModel = new Order($database);
-        $data = array();
-        $data['title'] = 'Tổng quan';
-        $data['bookCount'] = (new Book($database))->countAll();
-        $data['categoryCount'] = (new Category($database))->countAll();
-        $data['orderCount'] = $orderModel->countAll();
-        $data['customerCount'] = (new User($database))->countAll();
-        $data['metrics'] = $orderModel->dashboardMetrics();
-        $this->view->render('admin/dashboard', $data, 'admin');
+        $data = [];
+        $data["title"] = "Tổng quan";
+        $data["bookCount"] = new Book($database)->countAll();
+        $data["categoryCount"] = new Category($database)->countAll();
+        $data["orderCount"] = $orderModel->countAll();
+        $data["customerCount"] = new User($database)->countAll();
+        $data["metrics"] = $orderModel->dashboardMetrics();
+        $this->view->render("admin/dashboard", $data, "admin");
     }
     public function reports(): void
     {
         $this->authorize();
         $database = $this->database();
         $orderModel = new Order($database);
-        $data = array();
-        $data['title'] = 'Báo cáo bán hàng';
-        $data['reports'] = $orderModel->businessReports();
-        $this->view->render('admin/reports', $data, 'admin');
+        $data = [];
+        $data["title"] = "Báo cáo bán hàng";
+        $data["reports"] = $orderModel->businessReports();
+        $this->view->render("admin/reports", $data, "admin");
     }
 }

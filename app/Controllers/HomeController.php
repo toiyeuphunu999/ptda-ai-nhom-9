@@ -13,12 +13,12 @@ final class HomeController extends Controller
     public function index(): void
     {
         $database = $this->database();
-        $books = (new Book($database))->published();
-        $categories = (new Category($database))->all();
-        $data = array();
-        $data['title'] = 'Trang chủ';
-        $data['books'] = $books;
-        $data['categories'] = $categories;
-        $this->view->render('shop/home', $data);
+        $books = new Book($database)->published();
+        $categories = new Category($database)->all();
+        $data = [];
+        $data["title"] = "Trang chủ";
+        $data["books"] = $books;
+        $data["categories"] = $categories;
+        $this->view->render("shop/home", $data);
     }
 }
